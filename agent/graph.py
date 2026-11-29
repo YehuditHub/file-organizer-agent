@@ -23,10 +23,12 @@ builder.add_conditional_edges("intake", nodes.route_after_intake,
                               {"scope_intent": "scope_intent", "end": END})
 builder.add_conditional_edges("scope_intent", nodes.route_after_scope,
                               {"scan": "scan", "end": END})
-builder.add_edge("scan", "classify")
+builder.add_conditional_edges("scan", nodes.route_on_error("classify"),
+                              {"classify": "classify", "end": END})
 builder.add_edge("classify", "plan")
 builder.add_edge("plan", "safety_gate")
-builder.add_edge("safety_gate", "evaluator")
+builder.add_conditional_edges("safety_gate", nodes.route_on_error("evaluator"),
+                              {"evaluator": "evaluator", "end": END})
 builder.add_conditional_edges("approval", nodes.route_after_approval,
                               {"execute": "execute", "end": END})
 builder.add_edge("execute", "report")

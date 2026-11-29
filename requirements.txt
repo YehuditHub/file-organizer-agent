@@ -3,3 +3,5 @@ langchain-core>=1.0
 langchain-openai>=1.0
 pydantic>=2.7
 pyinstaller>=6.10
+mcp>=1.10
+langchain-mcp-adapters>=0.1

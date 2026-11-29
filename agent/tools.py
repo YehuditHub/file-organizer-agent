@@ -1,9 +1,17 @@
-"""Shared helpers: LLM factory (later also MCP client, classification rules, pricing)."""
+"""Shared helpers: LLM factory, MCP client, classification rules, journal / undo."""
+import asyncio
+import glob
+import json
 import os
+import sys
+from datetime import datetime
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = os.getenv("ORGANIZER_MODEL", "openai/gpt-4o-mini")  # final choice in milestone 3
+JOURNAL_DIR = ".organizer"
 
+
+# ---------- LLM ----------
 
 def get_llm(fake_responses: list[str]):
     """Return a chat model. Called inside nodes only, never at import time.
@@ -22,3 +30,142 @@ def get_llm(fake_responses: list[str]):
         api_key=os.environ["OPENROUTER_API_KEY"],
         stream_usage=True,
     )
+
+
+# ---------- MCP client ----------
+
+def mcp_connections(root: str) -> dict:
+    """How to start the local MCP server, locked to `root`."""
+    if getattr(sys, "frozen", False):        # inside agent.exe: the exe hosts the server itself
+        command, args = sys.executable, ["--mcp-server"]
+    else:
+        command, args = sys.executable, ["-m", "agent.mcp_server"]
+    return {"organizer": {
+        "transport": "stdio",
+        "command": command,
+        "args": args,
+        "env": {"ORGANIZER_ROOT": root},
+        "cwd": os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    }}
+
+
+def mcp_call(root: str, calls: list[tuple[str, dict]]) -> list[dict]:
+    """Run several tool calls in one MCP session.
+
+    Returns one item per call: {"ok": True, "data": {...}} or {"ok": False, "error": "..."}.
+    A failing call does not stop the ones after it.
+    """
+    return asyncio.run(_mcp_call(root, calls))
+
+
+async def _mcp_call(root: str, calls: list[tuple[str, dict]]) -> list[dict]:
+    from langchain_mcp_adapters.client import MultiServerMCPClient
+
+    client = MultiServerMCPClient(mcp_connections(root))
+    results = []
+    async with client.session("organizer") as session:
+        for name, args in calls:
+            res = await session.call_tool(name, args)
+            text = res.content[0].text if res.content else ""
+            if res.isError:
+                results.append({"ok": False, "error": text})
+            else:
+                results.append({"ok": True, "data": json.loads(text)})
+    return results
+
+
+# ---------- Paths ----------
+
+def is_inside(path: str, root: str) -> bool:
+    path, root = os.path.abspath(path), os.path.abspath(root)
+    return os.path.normcase(os.path.commonpath([path, root])) == os.path.normcase(root)
+
+
+# ---------- Classification rules ----------
+
+TYPE_FOLDERS = {
+    "מסמכים": "pdf doc docx txt rtf odt xls xlsx csv ppt pptx md",
+    "תמונות": "jpg jpeg png gif bmp heic webp svg tif tiff",
+    "אודיו": "mp3 wav m4a flac aac ogg",
+    "וידאו": "mp4 mov avi mkv wmv webm",
+    "ארכיונים": "zip rar 7z tar gz",
+    "קוד": "py js ts html css json java c cpp cs sql sh ps1 ipynb",
+}
+EXT_TO_TYPE = {ext: folder for folder, exts in TYPE_FOLDERS.items() for ext in exts.split()}
+OTHER_TYPE = "אחר"
+
+# Built-in keywords for the default categories. New categories get keywords
+# from scope_intent through Intent.keyword_rules (milestone 3).
+CATEGORY_KEYWORDS = {
+    "חשבוניות": ["חשבונית", "קבלה", "invoice", "receipt", "bill"],
+    "עבודה": ["עבודה", "work", "ישיבה", "meeting", "דוח", "report", "פרויקט", "project",
+              "לקוח", "client", "מצגת", "presentation", "חוזה", "contract"],
+    "בית": ["בית", "home", "משפחה", "family", "מתכון", "recipe", "חופשה", "vacation",
+            "יום הולדת", "birthday", "ילדים", "kids"],
+}
+
+
+def file_type(ext: str) -> str:
+    return EXT_TO_TYPE.get(ext.lower(), OTHER_TYPE)
+
+
+def category_by_rules(name: str, ext: str, categories: list[str],
+                      keyword_rules: dict[str, str]) -> tuple[str | None, float, str]:
+    """Return (category, confidence, reason). category None = ambiguous, left for the LLM."""
+    stem = os.path.splitext(name)[0].lower()
+    for keyword, category in keyword_rules.items():
+        if keyword.lower() in stem:
+            return category, 0.95, f"name contains '{keyword}'"
+    for category, keywords in CATEGORY_KEYWORDS.items():
+        if category not in categories:
+            continue
+        for keyword in keywords:
+            if keyword in stem:
+                return category, 0.85, f"name contains '{keyword}'"
+    if "תמונות" in categories and file_type(ext) == "תמונות":
+        return "תמונות", 0.8, "image file"
+    return None, 0.0, "no rule matched"
+
+
+# ---------- Journal / undo ----------
+
+def write_journal(root: str, record: dict) -> str:
+    folder = os.path.join(root, JOURNAL_DIR)
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, f"journal-{datetime.now():%Y%m%d-%H%M%S}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(record, f, ensure_ascii=False, indent=2)
+    return path
+
+
+def last_journal(root: str) -> str | None:
+    """Newest journal that was not undone yet."""
+    paths = sorted(glob.glob(os.path.join(root, JOURNAL_DIR, "journal-*.json")))
+    paths = [p for p in paths if not p.endswith(".undone.json")]
+    return paths[-1] if paths else None
+
+
+def count_moved(path: str) -> int:
+    with open(path, encoding="utf-8") as f:
+        return sum(1 for m in json.load(f)["moves"] if m["status"] == "moved")
+
+
+def undo_journal(path: str) -> dict:
+    """Move every file back, then remove folders this run created if they are empty."""
+    with open(path, encoding="utf-8") as f:
+        record = json.load(f)
+    root = record["root"]
+    moved = [m for m in record["moves"] if m["status"] == "moved"]
+    calls = [("move_file", {"src": m["to"], "dst": m["from"]}) for m in reversed(moved)]
+    out = mcp_call(root, calls) if calls else []
+
+    restored = sum(1 for r in out if r["ok"])
+    skipped = [{"file": m["to"], "error": r["error"]}
+               for m, r in zip(reversed(moved), out) if not r["ok"]]
+    for folder in sorted(record.get("created_dirs", []), key=len, reverse=True):
+        try:
+            os.rmdir(folder)        # only succeeds when the folder is empty
+        except OSError:
+            pass
+    os.replace(path, path[:-len(".json")] + ".undone.json")   # cannot be undone twice
+    return {"restored": restored, "skipped": skipped}
