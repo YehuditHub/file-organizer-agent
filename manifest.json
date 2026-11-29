@@ -1,0 +1,51 @@
+{
+  "name": "File Organizer Agent",
+  "version": "1.0.0",
+  "description": "Organizes a local folder from a free-text request (Hebrew/English): by file type, by year/month, home vs. work, custom categories or people, and nested combinations. Shows an explained plan, moves files only after approval, supports undo. Never deletes files.",
+  "creator_name": "[Creator Name]",
+  "contact_information": "[Contact]",
+  "repository_url": "https://github.com/YehuditHub/file-organizer-agent",
+  "download_url": "https://github.com/YehuditHub/file-organizer-agent/releases/download/v1.0.0/agent.exe",
+  "target_audience": "Home and office users with cluttered folders (Downloads, Desktop, Documents)",
+  "professional_fields": ["Productivity", "File Management"],
+  "tasks_capable_of_performing": [
+    "Sort the files of a local folder into sub-folders by file type",
+    "Sort files by year and month of modification",
+    "Split home vs. work files, or any categories the user names (trips, studies, parties...)",
+    "Move only one category and leave the rest in place",
+    "Route files of a person to their own folder by name keywords",
+    "Nested sorting, e.g. category and then year",
+    "Explain why a file goes to a folder",
+    "Undo the last organization"
+  ],
+  "examples_of_suitable_questions": [
+    "תסדר לי את ההורדות לפי סוג קובץ",
+    "תמיין את התיקייה לפי שנה וחודש",
+    "Move only personal files to a Home folder",
+    "כל הקבצים של דנה לתיקייה שלה",
+    "תמיין לבית, עבודה ולימודים, ובפנים לפי שנים"
+  ],
+  "technical_specifications": {
+    "framework": "LangGraph",
+    "llm_provider": "OpenRouter",
+    "supported_models": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.1-flash-lite",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "baidu/ernie-5.5-flash-preview:free"
+    ],
+    "features_enabled": { "rag": false, "web_search": false, "code_execution": false, "mcp_support": true },
+    "required_permissions": ["local_file_read", "local_file_write"]
+  },
+  "runtime": {
+    "manifest_version": 1,
+    "graph_id": "file_organizer",
+    "graph_entry": "agent/graph.py:graph",
+    "python": ">=3.11,<3.13",
+    "source_url": "https://github.com/YehuditHub/file-organizer-agent/releases/download/v1.0.0/file-organizer-agent.zip",
+    "input_schema": "messages",
+    "hitl": true,
+    "env_optional": ["ORGANIZER_MODEL", "LANGSMITH_API_KEY", "LANGSMITH_TRACING", "LANGSMITH_PROJECT"],
+    "default_model": "anthropic/claude-haiku-5.5"
+  }
+}

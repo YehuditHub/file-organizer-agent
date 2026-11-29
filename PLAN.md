@@ -291,7 +291,7 @@ file-organizer-agent/
 | 3 | ⚠️ הקוד נכתב ונבדק עם LLM מזויף בלבד. **הוכחת הסיום לא בוצעה** (אין עדיין מפתח OpenRouter) |
 | 4 | ⚠️ הקוד הושלם: `help`, `mcp`, `cost`, תיקייה בתוך הבקשה, הודעות שגיאה ו-`organizer.log`. העלות נבדקה מול חישוב ידני עם מחירון OpenRouter החי. **LangSmith לא נבדק** (אין מפתח) |
 | 5 | ⚠️ הקוד הושלם ונבדק מקצה לקצה עם LLM מזויף. **3 קובצי ה-CSV האמיתיים עוד לא הופקו** (דורש מפתח) |
-| 6 | ⏳ הבא בתור |
+| 6 | ⚠️ README, `manifest.json` (עובר את הסכמה הרשמית), התאמות לפלטפורמה, exe ו-zip מקור מוכנים. **ה-Release עוד לא פורסם** |
 
 ### פתוח, לזכור בהמשך
 
@@ -301,7 +301,10 @@ file-organizer-agent/
 - [ ] **בחירת מודלים סופית** (ברירת מחדל זמנית: `anthropic/claude-haiku-5.5`), כולל 2 חינמיים ו-2 בתשלום ל-`compare_models`.
 - [ ] **סטייה קטנה מסעיף 3:** שלוש גישות לדיסק לא עוברות דרך MCP: בדיקת שם תפוס ב-`safety_gate`, כתיבת ה-journal, ומחיקת תיקייה ריקה ב-`undo`. אפשר להוסיף כלי MCP רביעי אם רוצים עקביות מלאה.
 - [ ] **קובץ נעול:** לא מסומן כדילוג ב-`safety_gate`; ההעברה נכשלת ב-`execute`, נרשמת כ-failed ומדווחת.
-- [ ] לעדכן את `PLAN.html` לפי `PLAN.md` לפני ההגשה.
+- [ ] **Release v1.0.0** (אחרי הבדיקות עם המפתח, כי גרסה שפורסמה בקטלוג לא משתנה): להוסיף תג `v1.0.0`, ליצור Release ב-GitHub ולהעלות `dist\agent.exe` ו-`file-organizer-agent.zip` (נוצר ב-`git archive --format=zip --prefix=file-organizer-agent/ -o file-organizer-agent.zip v1.0.0`). לבדוק שקישורי ההורדה ב-`manifest.json` עובדים.
+- [ ] **`safe-agents-manager check`** על הפרויקט (כולל `--install` ו-`--scope`). לא הורץ: ההתקנה שלו נחסמה בסשן. המניפסט כבר נבדק מול `schemas/manifest.schema.json`.
+- [ ] **`manifest.json`:** להחליט על `creator_name` ו-`contact_information` (כרגע placeholders), ולהוסיף `release_date` ביום הפרסום.
+- [ ] להריץ את ה-exe על מחשב בלי Python.
 
 ---
 

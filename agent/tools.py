@@ -12,9 +12,11 @@ JOURNAL_DIR = ".organizer"
 
 # ---------- LLM ----------
 
-def model_name() -> str:
-    """Read at call time, so the CLI / evals can switch models with ORGANIZER_MODEL."""
-    return os.getenv("ORGANIZER_MODEL", "anthropic/claude-haiku-5.5")
+def model_name(config: dict | None = None) -> str:
+    """Model id: the platform's config["configurable"]["model"], else ORGANIZER_MODEL, else the default.
+    Read at call time, so the CLI / evals can switch models."""
+    configured = ((config or {}).get("configurable") or {}).get("model")
+    return configured or os.getenv("ORGANIZER_MODEL", "anthropic/claude-haiku-5.5")
 
 
 def get_llm(model: str | None = None):
@@ -85,27 +87,30 @@ def mcp_tools(root: str) -> list[tuple[str, str]]:
     return [(t.name, (t.description or "").strip().splitlines()[0]) for t in asyncio.run(_mcp_tools(root))]
 
 
-def ask_llm(node: str, schema, messages: list, fake):
+def ask_llm(node: str, schema, messages: list, fake, describe, config: dict | None = None):
     """One structured LLM call.
 
     Returns (parsed, message): `parsed` is a `schema` instance, or None if the answer was
-    not valid. `message` is an AIMessage named after the node, holding the answer as JSON
-    and the call's usage_metadata, so the CLI can compute cost per node.
+    not valid. `message` is an AIMessage named after the node: its text is `describe(parsed)`
+    (a short line the user can read in the chat), and it carries the call's usage_metadata,
+    so cost can be computed per node, plus response_metadata["valid_json"] for the evals.
     FAKE_LLM=1 skips the network and returns `fake` (a `schema` instance or a callable
     that builds one), so the graph runs offline.
     """
     from langchain_core.messages import AIMessage
 
+    model = model_name(config)
     if os.getenv("FAKE_LLM") == "1":
         parsed = fake() if callable(fake) else fake
-        return parsed, AIMessage(parsed.model_dump_json(), name=node)
+        return parsed, AIMessage(describe(parsed), name=node,
+                                 response_metadata={"model_name": "fake", "valid_json": True})
 
-    llm = get_llm().with_structured_output(schema, include_raw=True)
+    llm = get_llm(model).with_structured_output(schema, include_raw=True)
     out = llm.invoke(messages)
     raw, parsed = out["raw"], out["parsed"]
-    content = parsed.model_dump_json() if parsed else str(out.get("parsing_error"))
+    content = describe(parsed) if parsed else f"(invalid answer: {out.get('parsing_error')})"
     return parsed, AIMessage(content, name=node, usage_metadata=raw.usage_metadata,
-                             response_metadata={"model_name": model_name()})
+                             response_metadata={"model_name": model, "valid_json": parsed is not None})
 
 
 # ---------- MCP client ----------
@@ -151,6 +156,18 @@ async def _mcp_call(root: str, calls: list[tuple[str, dict]]) -> list[dict]:
 
 
 # ---------- Paths ----------
+
+def folder_in_text(text: str) -> str | None:
+    """A folder named inside a message: a quoted path or C:\\... without spaces.
+    The Safe-Agents platform sends the folder this way (it has no separate field)."""
+    import re
+    for quoted, bare in re.findall(r'"([^"]+)"|([A-Za-z]:\\[^\s"]*)', text):
+        path = quoted or bare
+        if os.path.isdir(path):
+            return os.path.abspath(path)
+    return None
+
+
 
 def is_inside(path: str, root: str) -> bool:
     path, root = os.path.abspath(path), os.path.abspath(root)

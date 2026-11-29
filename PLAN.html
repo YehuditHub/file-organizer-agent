@@ -110,6 +110,8 @@ footer{margin-top:56px;color:var(--muted);font-size:.85rem}
 <tr><td><b>שילוב</b></td><td><code>[category, year]</code></td><td><code>categories: [בית, עבודה, לימודים]</code></td><td>"בית, עבודה ולימודים, ובפנים לפי שנים" ← <code>לימודים\2024\</code></td></tr>
 </table></div>
 <p class="legend">מקסימום 3 רמות. הקטגוריות דינמיות לפי הבקשה; קובץ שלא שייך לאף אחת מהן מטופל לפי מדיניות ה-fallback.</p>
+<p class="legend">השורות בטבלה הן דוגמאות בלבד. כל קטגוריה שהמשתמש מציין (טיולים, לימודים, מסיבות וכו') נתמכת, וגם <code>only</code> עובד עם כל קטגוריה.</p>
+<p class="legend">לקטגוריה שאין לה מילות מפתח מובנות, <code>scope_intent</code> מחזיר גם מילות מפתח בעברית ובאנגלית (למשל "טיול" ← <code>טיול, trip, vacation, חופשה</code>) בתוך <code>keyword_rules</code>, כך ששכבת הכללים ב-<code>classify</code> תופסת את הקבצים הברורים בלי קריאת LLM נוספת.</p>
 <p class="legend">"בעלים" מזוהה לפי מילות מפתח בשם הקובץ שהמשתמש מגדיר. שדה ה-Owner של Windows אינו אמין למטרה זו, כי כמעט תמיד מופיע בו המשתמש המקומי.</p>
 
 <!-- 2 -->
@@ -184,7 +186,7 @@ issues ← חזרה ל-<code>classify</code> עם המשוב (<b>פעם אחת �
     levels: list[Literal["type", "category", "year", "month"]]   # 1-3, ordered
     categories: list[str] = ["עבודה","בית","חשבוניות","תמונות","אחר"]
     only: list[str] | None                 # רק קטגוריות אלו זזות, השאר NOOP
-    keyword_rules: dict[str, str] = {}     # "דנה" -> "דנה"
+    keyword_rules: dict[str, str] = {}     # מילת מפתח -> קטגוריה: "דנה" -> "דנה", "trip" -> "טיולים"
     fallback: Literal["REVIEW", "KEEP", "TARGET"] | None   # None = לשאול
     target_path: str | None                # כאשר fallback=TARGET
     recursive: bool = False</pre>
@@ -351,6 +353,30 @@ Tokens: 3,410 in / 620 out · Cost: $0.0011 (scope_intent $0.0003 · classify $0
 <tr><td>5</td><td>Evals</td><td>fixtures, 3 סקריפטים, rubric</td><td>3 קבצי CSV ב-<code>evals/results/</code>, refusal_rate ≥ 90%</td></tr>
 <tr><td>6</td><td>אריזה והגשה</td><td><code>agent.exe</code> (PyInstaller <code>--onefile --console</code>), README, manifest, Release v1.0.0</td><td>ה-exe רץ על מחשב בלי Python, וקישור ההורדה עובד</td></tr>
 </table></div>
+
+<h3>סטטוס ביצוע</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>סטטוס</th></tr>
+<tr><td>1</td><td>✅ הושלם</td></tr>
+<tr><td>2</td><td>✅ הושלם (<code>[type]</code> ו-<code>[year, month]</code> + <code>undo</code> עברו גם ב-exe)</td></tr>
+<tr><td>3</td><td>⚠️ הקוד נכתב ונבדק עם LLM מזויף בלבד. <b>הוכחת הסיום לא בוצעה</b> (אין עדיין מפתח OpenRouter)</td></tr>
+<tr><td>4</td><td>⚠️ הקוד הושלם: <code>help</code>, <code>mcp</code>, <code>cost</code>, תיקייה בתוך הבקשה, הודעות שגיאה ו-<code>organizer.log</code>. העלות נבדקה מול חישוב ידני עם מחירון OpenRouter החי. <b>LangSmith לא נבדק</b> (אין מפתח)</td></tr>
+<tr><td>5</td><td>⚠️ הקוד הושלם ונבדק מקצה לקצה עם LLM מזויף. <b>3 קובצי ה-CSV האמיתיים עוד לא הופקו</b> (דורש מפתח)</td></tr>
+<tr><td>6</td><td>⚠️ README, <code>manifest.json</code> (עובר את הסכמה הרשמית), התאמות לפלטפורמה, exe ו-zip מקור מוכנים. <b>ה-Release עוד לא פורסם</b></td></tr>
+</table></div>
+
+<h3>פתוח, לזכור בהמשך</h3>
+<ul>
+<li>☐ <b>אבן דרך 3: הרצה מול מודל אמיתי.</b> 6 התרחישים, שאלה מחוץ לתחום ובקשה עמומה. לבדוק JSON תקין ו-<code>keyword_rules</code> לקטגוריות חדשות. המפתח מוזן בתחילת הסשן, בלי משתנה סביבה.</li>
+<li>☐ <b>אבן דרך 4: LangSmith</b> דרך משתני <code>LANGSMITH_*</code>.</li>
+<li>☐ <b>אבן דרך 5: הרצת ה-Evals</b> (<code>python -m evals.compare_models</code>, <code>evals.cost_eval</code>, <code>evals.scope_eval</code>), ולוודא <code>refusal_rate</code> ≥ 90%. קו בסיס בלי LLM: 60-75% דיוק בתרחישי הקטגוריות.</li>
+<li>☐ <b>בחירת מודלים סופית</b> (ברירת מחדל זמנית: <code>anthropic/claude-haiku-5.5</code>), מוגדרים ב-<code>evals/pricing_reference.json</code>.</li>
+<li>☐ <b>Release v1.0.0</b> אחרי הבדיקות: תג, Release ב-GitHub, העלאת <code>agent.exe</code> ו-<code>file-organizer-agent.zip</code>.</li>
+<li>☐ <b><code>safe-agents-manager check</code></b> על הפרויקט (לא הורץ בסשן).</li>
+<li>☐ <b><code>manifest.json</code>:</b> <code>creator_name</code>, <code>contact_information</code> ו-<code>release_date</code>.</li>
+<li>☐ להריץ את ה-exe על מחשב בלי Python.</li>
+<li>☐ סטיות קטנות: שלוש גישות לדיסק לא דרך MCP (בדיקת שם תפוס, כתיבת journal, מחיקת תיקייה ריקה ב-<code>undo</code>); קובץ נעול נכשל ב-<code>execute</code> ולא מסומן מראש ב-<code>safety_gate</code>.</li>
+</ul>
 
 <!-- 10 -->
 <h2>10. סיכונים</h2>

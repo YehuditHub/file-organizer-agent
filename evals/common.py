@@ -86,11 +86,8 @@ def usage_by_node(values: dict) -> dict[str, list[int]]:
 def json_valid(values: dict) -> int:
     """1 if every LLM answer in the run was valid JSON for its schema, else 0."""
     for m in values.get("messages", []):
-        if isinstance(m, AIMessage) and m.name in LLM_NODES:
-            try:
-                json.loads(m.content)
-            except ValueError:
-                return 0
+        if isinstance(m, AIMessage) and m.name in LLM_NODES and not m.response_metadata.get("valid_json"):
+            return 0
     return 1
 
 

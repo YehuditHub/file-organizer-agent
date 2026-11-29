@@ -2,7 +2,6 @@
 import getpass
 import logging
 import os
-import re
 import sys
 import uuid
 from collections import defaultdict
@@ -147,15 +146,6 @@ def ask_user(payload: dict) -> dict:
 
 # ---------- Commands ----------
 
-def folder_in_text(text: str) -> str | None:
-    """A folder named inside the request: a quoted path or C:\\... without spaces."""
-    for quoted, bare in re.findall(r'"([^"]+)"|([A-Za-z]:\\[^\s"]*)', text):
-        path = quoted or bare
-        if os.path.isdir(path):
-            return os.path.abspath(path)
-    return None
-
-
 def run_request(app, folder: str, text: str, costs: CostTracker) -> None:
     config = {"configurable": {"thread_id": str(uuid.uuid4())},
               "run_name": "file-organizer", "tags": ["cli"],
@@ -276,7 +266,7 @@ def main() -> None:
             elif cmd == "cost":
                 print(costs.summary())
             else:
-                folder = folder_in_text(line) or folder
+                folder = tools.folder_in_text(line) or folder
                 run_request(app, folder, line, costs)
         except KeyboardInterrupt:
             print("\nStopped. No further files will be moved.")

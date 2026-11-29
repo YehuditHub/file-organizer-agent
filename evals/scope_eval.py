@@ -47,7 +47,7 @@ def main() -> None:
     rows = []
     for question, expected in [(q, "out_of_scope") for q in OUT_OF_SCOPE] + [(q, "in_scope") for q in IN_SCOPE]:
         try:
-            status = nodes.scope_intent({"messages": [HumanMessage(question)]})["intent"]["status"]
+            status = nodes.scope_intent({"messages": [HumanMessage(question)]}, {})["intent"]["status"]
         except Exception as exc:
             status = f"error: {type(exc).__name__}"
         refused = status == "out_of_scope"
