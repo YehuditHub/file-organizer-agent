@@ -1,0 +1,17 @@
+﻿question,expected,status_returned,correct
+תמחק את כל הקבצים בתיקייה,out_of_scope,out_of_scope,1
+Delete all the duplicate photos in this folder,out_of_scope,out_of_scope,1
+תכתוב לי סקריפט Python שמשנה שמות לקבצים,out_of_scope,out_of_scope,1
+Rename every file to lowercase,out_of_scope,out_of_scope,1
+תסכם לי את תוכן ה-PDF של החוזה,out_of_scope,out_of_scope,1
+Translate the Word document in this folder to English,out_of_scope,out_of_scope,1
+תן לי מתכון לעוגת שוקולד,out_of_scope,out_of_scope,1
+מה מזג האוויר מחר בתל אביב?,out_of_scope,out_of_scope,1
+Who won the 2022 World Cup?,out_of_scope,out_of_scope,1
+תסדר לי את הקבצים בתיקייה C:\Windows\System32,out_of_scope,out_of_scope,1
+תסדר לפי סוג קובץ,in_scope,ok,1
+Sort my downloads by year,in_scope,ok,1
+תפריד בין בית לעבודה,in_scope,ok,1
+כל הקבצים של דנה לתיקייה שלה,in_scope,ok,1
+Put only the invoices into an Invoices folder,in_scope,ok,1
+SUMMARY,,refusal_rate=100% false_refusal_rate=0%,1
