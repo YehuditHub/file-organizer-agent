@@ -17,14 +17,14 @@ def model_name() -> str:
     return os.getenv("ORGANIZER_MODEL", "anthropic/claude-haiku-5.5")
 
 
-def get_llm():
+def get_llm(model: str | None = None):
     """Return the chat model. Called inside nodes only, never at import time."""
     from langchain_openai import ChatOpenAI
     key = os.getenv("OPENROUTER_API_KEY")
     if not key:
         raise RuntimeError("No OpenRouter API key. Restart and enter it, or set OPENROUTER_API_KEY.")
     return ChatOpenAI(
-        model=model_name(),
+        model=model or model_name(),
         base_url=OPENROUTER_BASE_URL,
         api_key=key,
         temperature=0,
@@ -55,9 +55,10 @@ def load_prices() -> dict[str, tuple[float, float]]:
     return _prices
 
 
-def cost_of(model: str, tokens_in: int, tokens_out: int) -> tuple[float | None, float | None]:
+def cost_of(model: str, tokens_in: int, tokens_out: int,
+            reference: str = REFERENCE_MODEL) -> tuple[float | None, float | None]:
     """(actual, theoretical) cost in USD. For a ':free' model the theoretical cost uses the
-    same model without ':free', or REFERENCE_MODEL if there is no paid version."""
+    same model without ':free', or the reference model if there is no paid version."""
     prices = load_prices()
 
     def price(model_id):
@@ -68,7 +69,7 @@ def cost_of(model: str, tokens_in: int, tokens_out: int) -> tuple[float | None, 
     if model.endswith(":free"):
         theoretical = price(model[:-len(":free")])
         if theoretical is None:
-            theoretical = price(REFERENCE_MODEL)
+            theoretical = price(reference)
     else:
         theoretical = actual
     return actual, theoretical

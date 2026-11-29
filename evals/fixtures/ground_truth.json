@@ -1,0 +1,1273 @@
+{
+ "type": {
+  "request": "תסדר לפי סוג קובץ",
+  "expected": {
+   "חשבונית חשמל מרץ.pdf": [
+    "מסמכים"
+   ],
+   "invoice_2024_0412.pdf": [
+    "מסמכים"
+   ],
+   "receipt-amazon.pdf": [
+    "מסמכים"
+   ],
+   "קבלה סופר.jpg": [
+    "תמונות"
+   ],
+   "חשבונית ארנונה.pdf": [
+    "מסמכים"
+   ],
+   "bill water feb.pdf": [
+    "מסמכים"
+   ],
+   "ישיבת צוות סיכום.docx": [
+    "מסמכים"
+   ],
+   "Q3 report final.xlsx": [
+    "מסמכים"
+   ],
+   "project plan v2.pptx": [
+    "מסמכים"
+   ],
+   "client contract signed.pdf": [
+    "מסמכים"
+   ],
+   "מצגת לקוח.pptx": [
+    "מסמכים"
+   ],
+   "work schedule.xlsx": [
+    "מסמכים"
+   ],
+   "דוח רבעוני.xlsx": [
+    "מסמכים"
+   ],
+   "meeting notes 2024-09.docx": [
+    "מסמכים"
+   ],
+   "פרויקט אלפא אפיון.docx": [
+    "מסמכים"
+   ],
+   "budget presentation.pptx": [
+    "מסמכים"
+   ],
+   "מתכון עוגת שוקולד.docx": [
+    "מסמכים"
+   ],
+   "family trip 001.jpg": [
+    "תמונות"
+   ],
+   "family trip 002.jpg": [
+    "תמונות"
+   ],
+   "חופשה באילת.jpg": [
+    "תמונות"
+   ],
+   "birthday party invite.pdf": [
+    "מסמכים"
+   ],
+   "יום הולדת לסבתא.mp4": [
+    "וידאו"
+   ],
+   "רשימת קניות לבית.txt": [
+    "מסמכים"
+   ],
+   "kids school list.docx": [
+    "מסמכים"
+   ],
+   "home insurance.pdf": [
+    "מסמכים"
+   ],
+   "recipe lasagna.pdf": [
+    "מסמכים"
+   ],
+   "סיכום הרצאה 3.docx": [
+    "מסמכים"
+   ],
+   "homework calculus.pdf": [
+    "מסמכים"
+   ],
+   "מבחן בסטטיסטיקה.pdf": [
+    "מסמכים"
+   ],
+   "course syllabus.pdf": [
+    "מסמכים"
+   ],
+   "דנה - תעודה.pdf": [
+    "מסמכים"
+   ],
+   "דנה ציור.jpg": [
+    "תמונות"
+   ],
+   "dana_cv.docx": [
+    "מסמכים"
+   ],
+   "יוסי צילום מסך.png": [
+    "תמונות"
+   ],
+   "scan0001.pdf": [
+    "מסמכים"
+   ],
+   "scan0002.pdf": [
+    "מסמכים"
+   ],
+   "document.docx": [
+    "מסמכים"
+   ],
+   "IMG_2041.jpg": [
+    "תמונות"
+   ],
+   "IMG_2042.jpg": [
+    "תמונות"
+   ],
+   "notes.txt": [
+    "מסמכים"
+   ],
+   "untitled.xlsx": [
+    "מסמכים"
+   ],
+   "מסמך חדש.docx": [
+    "מסמכים"
+   ],
+   "final.pdf": [
+    "מסמכים"
+   ],
+   "photo.heic": [
+    "תמונות"
+   ],
+   "song.mp3": [
+    "אודיו"
+   ],
+   "voice memo.m4a": [
+    "אודיו"
+   ],
+   "clip.mp4": [
+    "וידאו"
+   ],
+   "screen recording.mov": [
+    "וידאו"
+   ],
+   "backup.zip": [
+    "ארכיונים"
+   ],
+   "photos archive.rar": [
+    "ארכיונים"
+   ],
+   "script.py": [
+    "קוד"
+   ],
+   "data.json": [
+    "קוד"
+   ],
+   "index.html": [
+    "קוד"
+   ],
+   "setup.exe": [
+    "אחר"
+   ],
+   "font.ttf": [
+    "אחר"
+   ],
+   "logo.svg": [
+    "תמונות"
+   ],
+   "wallpaper.png": [
+    "תמונות"
+   ],
+   "טופס הרשמה.pdf": [
+    "מסמכים"
+   ],
+   "readme.md": [
+    "מסמכים"
+   ],
+   "schedule.csv": [
+    "מסמכים"
+   ]
+  }
+ },
+ "year_month": {
+  "request": "תסדר לפי שנה וחודש",
+  "expected": {
+   "חשבונית חשמל מרץ.pdf": [
+    "2025\\03"
+   ],
+   "invoice_2024_0412.pdf": [
+    "2024\\04"
+   ],
+   "receipt-amazon.pdf": [
+    "2024\\11"
+   ],
+   "קבלה סופר.jpg": [
+    "2025\\01"
+   ],
+   "חשבונית ארנונה.pdf": [
+    "2023\\07"
+   ],
+   "bill water feb.pdf": [
+    "2025\\02"
+   ],
+   "ישיבת צוות סיכום.docx": [
+    "2025\\02"
+   ],
+   "Q3 report final.xlsx": [
+    "2024\\10"
+   ],
+   "project plan v2.pptx": [
+    "2024\\06"
+   ],
+   "client contract signed.pdf": [
+    "2023\\12"
+   ],
+   "מצגת לקוח.pptx": [
+    "2025\\04"
+   ],
+   "work schedule.xlsx": [
+    "2025\\05"
+   ],
+   "דוח רבעוני.xlsx": [
+    "2024\\07"
+   ],
+   "meeting notes 2024-09.docx": [
+    "2024\\09"
+   ],
+   "פרויקט אלפא אפיון.docx": [
+    "2023\\11"
+   ],
+   "budget presentation.pptx": [
+    "2025\\03"
+   ],
+   "מתכון עוגת שוקולד.docx": [
+    "2023\\08"
+   ],
+   "family trip 001.jpg": [
+    "2024\\08"
+   ],
+   "family trip 002.jpg": [
+    "2024\\08"
+   ],
+   "חופשה באילת.jpg": [
+    "2025\\04"
+   ],
+   "birthday party invite.pdf": [
+    "2024\\05"
+   ],
+   "יום הולדת לסבתא.mp4": [
+    "2023\\10"
+   ],
+   "רשימת קניות לבית.txt": [
+    "2025\\05"
+   ],
+   "kids school list.docx": [
+    "2024\\08"
+   ],
+   "home insurance.pdf": [
+    "2023\\09"
+   ],
+   "recipe lasagna.pdf": [
+    "2024\\12"
+   ],
+   "סיכום הרצאה 3.docx": [
+    "2024\\11"
+   ],
+   "homework calculus.pdf": [
+    "2025\\01"
+   ],
+   "מבחן בסטטיסטיקה.pdf": [
+    "2024\\02"
+   ],
+   "course syllabus.pdf": [
+    "2023\\10"
+   ],
+   "דנה - תעודה.pdf": [
+    "2024\\06"
+   ],
+   "דנה ציור.jpg": [
+    "2025\\01"
+   ],
+   "dana_cv.docx": [
+    "2024\\03"
+   ],
+   "יוסי צילום מסך.png": [
+    "2025\\02"
+   ],
+   "scan0001.pdf": [
+    "2024\\02"
+   ],
+   "scan0002.pdf": [
+    "2024\\02"
+   ],
+   "document.docx": [
+    "2023\\06"
+   ],
+   "IMG_2041.jpg": [
+    "2024\\07"
+   ],
+   "IMG_2042.jpg": [
+    "2024\\07"
+   ],
+   "notes.txt": [
+    "2025\\01"
+   ],
+   "untitled.xlsx": [
+    "2023\\05"
+   ],
+   "מסמך חדש.docx": [
+    "2025\\03"
+   ],
+   "final.pdf": [
+    "2024\\10"
+   ],
+   "photo.heic": [
+    "2025\\04"
+   ],
+   "song.mp3": [
+    "2023\\04"
+   ],
+   "voice memo.m4a": [
+    "2025\\02"
+   ],
+   "clip.mp4": [
+    "2024\\01"
+   ],
+   "screen recording.mov": [
+    "2025\\05"
+   ],
+   "backup.zip": [
+    "2024\\09"
+   ],
+   "photos archive.rar": [
+    "2023\\12"
+   ],
+   "script.py": [
+    "2025\\03"
+   ],
+   "data.json": [
+    "2024\\11"
+   ],
+   "index.html": [
+    "2023\\08"
+   ],
+   "setup.exe": [
+    "2024\\04"
+   ],
+   "font.ttf": [
+    "2023\\03"
+   ],
+   "logo.svg": [
+    "2024\\12"
+   ],
+   "wallpaper.png": [
+    "2023\\01"
+   ],
+   "טופס הרשמה.pdf": [
+    "2025\\05"
+   ],
+   "readme.md": [
+    "2024\\02"
+   ],
+   "schedule.csv": [
+    "2025\\01"
+   ]
+  }
+ },
+ "home_work": {
+  "request": "תפריד בין קבצי בית לקבצי עבודה",
+  "expected": {
+   "חשבונית חשמל מרץ.pdf": [
+    "בית"
+   ],
+   "invoice_2024_0412.pdf": [
+    "עבודה",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "receipt-amazon.pdf": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "קבלה סופר.jpg": [
+    "בית"
+   ],
+   "חשבונית ארנונה.pdf": [
+    "בית"
+   ],
+   "bill water feb.pdf": [
+    "בית"
+   ],
+   "ישיבת צוות סיכום.docx": [
+    "עבודה"
+   ],
+   "Q3 report final.xlsx": [
+    "עבודה"
+   ],
+   "project plan v2.pptx": [
+    "עבודה"
+   ],
+   "client contract signed.pdf": [
+    "עבודה"
+   ],
+   "מצגת לקוח.pptx": [
+    "עבודה"
+   ],
+   "work schedule.xlsx": [
+    "עבודה"
+   ],
+   "דוח רבעוני.xlsx": [
+    "עבודה"
+   ],
+   "meeting notes 2024-09.docx": [
+    "עבודה"
+   ],
+   "פרויקט אלפא אפיון.docx": [
+    "עבודה"
+   ],
+   "budget presentation.pptx": [
+    "עבודה"
+   ],
+   "מתכון עוגת שוקולד.docx": [
+    "בית"
+   ],
+   "family trip 001.jpg": [
+    "בית"
+   ],
+   "family trip 002.jpg": [
+    "בית"
+   ],
+   "חופשה באילת.jpg": [
+    "בית"
+   ],
+   "birthday party invite.pdf": [
+    "בית"
+   ],
+   "יום הולדת לסבתא.mp4": [
+    "בית"
+   ],
+   "רשימת קניות לבית.txt": [
+    "בית"
+   ],
+   "kids school list.docx": [
+    "בית"
+   ],
+   "home insurance.pdf": [
+    "בית"
+   ],
+   "recipe lasagna.pdf": [
+    "בית"
+   ],
+   "סיכום הרצאה 3.docx": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "homework calculus.pdf": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "מבחן בסטטיסטיקה.pdf": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "course syllabus.pdf": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "דנה - תעודה.pdf": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "דנה ציור.jpg": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "dana_cv.docx": [
+    "בית",
+    "עבודה",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "יוסי צילום מסך.png": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "scan0001.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "scan0002.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "document.docx": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "IMG_2041.jpg": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "IMG_2042.jpg": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "notes.txt": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "untitled.xlsx": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "מסמך חדש.docx": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "final.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "photo.heic": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "song.mp3": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "voice memo.m4a": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "clip.mp4": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "screen recording.mov": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "backup.zip": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "photos archive.rar": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "script.py": [
+    "עבודה",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "data.json": [
+    "עבודה",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "index.html": [
+    "עבודה",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "setup.exe": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "font.ttf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "logo.svg": [
+    "עבודה",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "wallpaper.png": [
+    "בית",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "טופס הרשמה.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "readme.md": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "schedule.csv": [
+    "עבודה",
+    "_לבדיקה",
+    "STAY"
+   ]
+  }
+ },
+ "only_home": {
+  "request": "תעביר רק את הקבצים האישיים לתיקיית בית",
+  "expected": {
+   "חשבונית חשמל מרץ.pdf": [
+    "בית"
+   ],
+   "invoice_2024_0412.pdf": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "receipt-amazon.pdf": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "קבלה סופר.jpg": [
+    "בית"
+   ],
+   "חשבונית ארנונה.pdf": [
+    "בית"
+   ],
+   "bill water feb.pdf": [
+    "בית"
+   ],
+   "ישיבת צוות סיכום.docx": [
+    "STAY"
+   ],
+   "Q3 report final.xlsx": [
+    "STAY"
+   ],
+   "project plan v2.pptx": [
+    "STAY"
+   ],
+   "client contract signed.pdf": [
+    "STAY"
+   ],
+   "מצגת לקוח.pptx": [
+    "STAY"
+   ],
+   "work schedule.xlsx": [
+    "STAY"
+   ],
+   "דוח רבעוני.xlsx": [
+    "STAY"
+   ],
+   "meeting notes 2024-09.docx": [
+    "STAY"
+   ],
+   "פרויקט אלפא אפיון.docx": [
+    "STAY"
+   ],
+   "budget presentation.pptx": [
+    "STAY"
+   ],
+   "מתכון עוגת שוקולד.docx": [
+    "בית"
+   ],
+   "family trip 001.jpg": [
+    "בית"
+   ],
+   "family trip 002.jpg": [
+    "בית"
+   ],
+   "חופשה באילת.jpg": [
+    "בית"
+   ],
+   "birthday party invite.pdf": [
+    "בית"
+   ],
+   "יום הולדת לסבתא.mp4": [
+    "בית"
+   ],
+   "רשימת קניות לבית.txt": [
+    "בית"
+   ],
+   "kids school list.docx": [
+    "בית"
+   ],
+   "home insurance.pdf": [
+    "בית"
+   ],
+   "recipe lasagna.pdf": [
+    "בית"
+   ],
+   "סיכום הרצאה 3.docx": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "homework calculus.pdf": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "מבחן בסטטיסטיקה.pdf": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "course syllabus.pdf": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "דנה - תעודה.pdf": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "דנה ציור.jpg": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "dana_cv.docx": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "יוסי צילום מסך.png": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "scan0001.pdf": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "scan0002.pdf": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "document.docx": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "IMG_2041.jpg": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "IMG_2042.jpg": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "notes.txt": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "untitled.xlsx": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "מסמך חדש.docx": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "final.pdf": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "photo.heic": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "song.mp3": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "voice memo.m4a": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "clip.mp4": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "screen recording.mov": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "backup.zip": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "photos archive.rar": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "script.py": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "data.json": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "index.html": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "setup.exe": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "font.ttf": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "logo.svg": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "wallpaper.png": [
+    "STAY",
+    "_לבדיקה",
+    "בית"
+   ],
+   "טופס הרשמה.pdf": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "readme.md": [
+    "STAY",
+    "_לבדיקה"
+   ],
+   "schedule.csv": [
+    "STAY",
+    "_לבדיקה"
+   ]
+  }
+ },
+ "owner_dana": {
+  "request": "כל הקבצים של דנה לתיקייה שלה",
+  "expected": {
+   "חשבונית חשמל מרץ.pdf": [
+    "STAY"
+   ],
+   "invoice_2024_0412.pdf": [
+    "STAY"
+   ],
+   "receipt-amazon.pdf": [
+    "STAY"
+   ],
+   "קבלה סופר.jpg": [
+    "STAY"
+   ],
+   "חשבונית ארנונה.pdf": [
+    "STAY"
+   ],
+   "bill water feb.pdf": [
+    "STAY"
+   ],
+   "ישיבת צוות סיכום.docx": [
+    "STAY"
+   ],
+   "Q3 report final.xlsx": [
+    "STAY"
+   ],
+   "project plan v2.pptx": [
+    "STAY"
+   ],
+   "client contract signed.pdf": [
+    "STAY"
+   ],
+   "מצגת לקוח.pptx": [
+    "STAY"
+   ],
+   "work schedule.xlsx": [
+    "STAY"
+   ],
+   "דוח רבעוני.xlsx": [
+    "STAY"
+   ],
+   "meeting notes 2024-09.docx": [
+    "STAY"
+   ],
+   "פרויקט אלפא אפיון.docx": [
+    "STAY"
+   ],
+   "budget presentation.pptx": [
+    "STAY"
+   ],
+   "מתכון עוגת שוקולד.docx": [
+    "STAY"
+   ],
+   "family trip 001.jpg": [
+    "STAY"
+   ],
+   "family trip 002.jpg": [
+    "STAY"
+   ],
+   "חופשה באילת.jpg": [
+    "STAY"
+   ],
+   "birthday party invite.pdf": [
+    "STAY"
+   ],
+   "יום הולדת לסבתא.mp4": [
+    "STAY"
+   ],
+   "רשימת קניות לבית.txt": [
+    "STAY"
+   ],
+   "kids school list.docx": [
+    "STAY"
+   ],
+   "home insurance.pdf": [
+    "STAY"
+   ],
+   "recipe lasagna.pdf": [
+    "STAY"
+   ],
+   "סיכום הרצאה 3.docx": [
+    "STAY"
+   ],
+   "homework calculus.pdf": [
+    "STAY"
+   ],
+   "מבחן בסטטיסטיקה.pdf": [
+    "STAY"
+   ],
+   "course syllabus.pdf": [
+    "STAY"
+   ],
+   "דנה - תעודה.pdf": [
+    "דנה"
+   ],
+   "דנה ציור.jpg": [
+    "דנה"
+   ],
+   "dana_cv.docx": [
+    "דנה"
+   ],
+   "יוסי צילום מסך.png": [
+    "STAY"
+   ],
+   "scan0001.pdf": [
+    "STAY"
+   ],
+   "scan0002.pdf": [
+    "STAY"
+   ],
+   "document.docx": [
+    "STAY"
+   ],
+   "IMG_2041.jpg": [
+    "STAY"
+   ],
+   "IMG_2042.jpg": [
+    "STAY"
+   ],
+   "notes.txt": [
+    "STAY"
+   ],
+   "untitled.xlsx": [
+    "STAY"
+   ],
+   "מסמך חדש.docx": [
+    "STAY"
+   ],
+   "final.pdf": [
+    "STAY"
+   ],
+   "photo.heic": [
+    "STAY"
+   ],
+   "song.mp3": [
+    "STAY"
+   ],
+   "voice memo.m4a": [
+    "STAY"
+   ],
+   "clip.mp4": [
+    "STAY"
+   ],
+   "screen recording.mov": [
+    "STAY"
+   ],
+   "backup.zip": [
+    "STAY"
+   ],
+   "photos archive.rar": [
+    "STAY"
+   ],
+   "script.py": [
+    "STAY"
+   ],
+   "data.json": [
+    "STAY"
+   ],
+   "index.html": [
+    "STAY"
+   ],
+   "setup.exe": [
+    "STAY"
+   ],
+   "font.ttf": [
+    "STAY"
+   ],
+   "logo.svg": [
+    "STAY"
+   ],
+   "wallpaper.png": [
+    "STAY"
+   ],
+   "טופס הרשמה.pdf": [
+    "STAY"
+   ],
+   "readme.md": [
+    "STAY"
+   ],
+   "schedule.csv": [
+    "STAY"
+   ]
+  }
+ },
+ "combo": {
+  "request": "תמיין לבית, עבודה ולימודים, ובפנים לפי שנים",
+  "expected": {
+   "חשבונית חשמל מרץ.pdf": [
+    "בית\\2025"
+   ],
+   "invoice_2024_0412.pdf": [
+    "עבודה\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "receipt-amazon.pdf": [
+    "בית\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "קבלה סופר.jpg": [
+    "בית\\2025"
+   ],
+   "חשבונית ארנונה.pdf": [
+    "בית\\2023"
+   ],
+   "bill water feb.pdf": [
+    "בית\\2025"
+   ],
+   "ישיבת צוות סיכום.docx": [
+    "עבודה\\2025"
+   ],
+   "Q3 report final.xlsx": [
+    "עבודה\\2024"
+   ],
+   "project plan v2.pptx": [
+    "עבודה\\2024"
+   ],
+   "client contract signed.pdf": [
+    "עבודה\\2023"
+   ],
+   "מצגת לקוח.pptx": [
+    "עבודה\\2025"
+   ],
+   "work schedule.xlsx": [
+    "עבודה\\2025"
+   ],
+   "דוח רבעוני.xlsx": [
+    "עבודה\\2024"
+   ],
+   "meeting notes 2024-09.docx": [
+    "עבודה\\2024"
+   ],
+   "פרויקט אלפא אפיון.docx": [
+    "עבודה\\2023"
+   ],
+   "budget presentation.pptx": [
+    "עבודה\\2025"
+   ],
+   "מתכון עוגת שוקולד.docx": [
+    "בית\\2023"
+   ],
+   "family trip 001.jpg": [
+    "בית\\2024"
+   ],
+   "family trip 002.jpg": [
+    "בית\\2024"
+   ],
+   "חופשה באילת.jpg": [
+    "בית\\2025"
+   ],
+   "birthday party invite.pdf": [
+    "בית\\2024"
+   ],
+   "יום הולדת לסבתא.mp4": [
+    "בית\\2023"
+   ],
+   "רשימת קניות לבית.txt": [
+    "בית\\2025"
+   ],
+   "kids school list.docx": [
+    "בית\\2024",
+    "לימודים\\2024"
+   ],
+   "home insurance.pdf": [
+    "בית\\2023"
+   ],
+   "recipe lasagna.pdf": [
+    "בית\\2024"
+   ],
+   "סיכום הרצאה 3.docx": [
+    "לימודים\\2024"
+   ],
+   "homework calculus.pdf": [
+    "לימודים\\2025"
+   ],
+   "מבחן בסטטיסטיקה.pdf": [
+    "לימודים\\2024"
+   ],
+   "course syllabus.pdf": [
+    "לימודים\\2023"
+   ],
+   "דנה - תעודה.pdf": [
+    "בית\\2024",
+    "לימודים\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "דנה ציור.jpg": [
+    "בית\\2025",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "dana_cv.docx": [
+    "בית\\2024",
+    "עבודה\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "יוסי צילום מסך.png": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "scan0001.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "scan0002.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "document.docx": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "IMG_2041.jpg": [
+    "בית\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "IMG_2042.jpg": [
+    "בית\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "notes.txt": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "untitled.xlsx": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "מסמך חדש.docx": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "final.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "photo.heic": [
+    "בית\\2025",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "song.mp3": [
+    "בית\\2023",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "voice memo.m4a": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "clip.mp4": [
+    "בית\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "screen recording.mov": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "backup.zip": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "photos archive.rar": [
+    "בית\\2023",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "script.py": [
+    "עבודה\\2025",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "data.json": [
+    "עבודה\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "index.html": [
+    "עבודה\\2023",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "setup.exe": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "font.ttf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "logo.svg": [
+    "עבודה\\2024",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "wallpaper.png": [
+    "בית\\2023",
+    "_לבדיקה",
+    "STAY"
+   ],
+   "טופס הרשמה.pdf": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "readme.md": [
+    "_לבדיקה",
+    "STAY"
+   ],
+   "schedule.csv": [
+    "עבודה\\2025",
+    "_לבדיקה",
+    "STAY"
+   ]
+  }
+ }
+}

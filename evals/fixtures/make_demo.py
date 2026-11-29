@@ -23,6 +23,9 @@ DEMO_FILES = [
     ("birthday party invite.pdf", "2024-05-21"), ("יום הולדת לסבתא.mp4", "2023-10-14"),
     ("רשימת קניות לבית.txt", "2025-05-12"), ("kids school list.docx", "2024-08-28"),
     ("home insurance.pdf", "2023-09-09"), ("recipe lasagna.pdf", "2024-12-24"),
+    # studies
+    ("סיכום הרצאה 3.docx", "2024-11-05"), ("homework calculus.pdf", "2025-01-14"),
+    ("מבחן בסטטיסטיקה.pdf", "2024-02-20"), ("course syllabus.pdf", "2023-10-22"),
     # owners
     ("דנה - תעודה.pdf", "2024-06-30"), ("דנה ציור.jpg", "2025-01-19"),
     ("dana_cv.docx", "2024-03-07"), ("יוסי צילום מסך.png", "2025-02-27"),

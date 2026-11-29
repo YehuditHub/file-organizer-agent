@@ -1,0 +1,9 @@
+{
+  "_note": "Models for the evals. Check the ids on openrouter.ai/models before running. reference_model prices a free model that has no paid version (theoretical cost). judge_model must not be one of the compared models.",
+  "models": {
+    "free": ["nvidia/nemotron-3.5-super-vl:free", "baidu/ernie-5.5-flash-preview:free"],
+    "paid": ["anthropic/claude-haiku-5.5", "google/gemini-3.1-flash-lite"]
+  },
+  "reference_model": "anthropic/claude-haiku-5.5",
+  "judge_model": "openai/gpt-5.4-mini"
+}

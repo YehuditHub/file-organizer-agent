@@ -281,7 +281,12 @@ def plan(state: State) -> dict:
     """[DET + HITL] Build MOVE / NOOP actions with a target path for every file."""
     root, intent = state["folder"], state["intent"]
     only = intent["only"]
-    low = [f for f in state["classified"] if f["confidence"] < LOW_CONFIDENCE]
+
+    def outside_only(f):   # with `only`, a file in no wanted category (or in none) stays put
+        return bool(only) and f["category"] not in only
+
+    low = [f for f in state["classified"]
+           if f["confidence"] < LOW_CONFIDENCE and not outside_only(f)]
     if low:
         intent = _ask_fallback(intent, low)
 
@@ -289,7 +294,9 @@ def plan(state: State) -> dict:
     for f in state["classified"]:
         action = {"action": "MOVE", "from": f["path"], "to": None,
                   "reason": f["reason"], "confidence": f["confidence"]}
-        if f["confidence"] < LOW_CONFIDENCE:
+        if outside_only(f):
+            action.update(action="NOOP", reason=f"not in {only}")
+        elif f["confidence"] < LOW_CONFIDENCE:
             if intent["fallback"] == "KEEP":
                 action.update(action="NOOP", reason="low confidence, kept in place")
             elif intent["fallback"] == "TARGET":
@@ -298,8 +305,6 @@ def plan(state: State) -> dict:
             else:
                 action.update(to=os.path.join(root, REVIEW_FOLDER, f["name"]),
                               reason="low confidence, sent for review")
-        elif only and f["category"] not in only:
-            action.update(action="NOOP", reason=f"not in {only}")
         else:
             action["to"] = os.path.join(_dest_dir(root, f, intent["levels"]), f["name"])
 
