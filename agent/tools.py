@@ -29,7 +29,59 @@ def get_llm():
         api_key=key,
         temperature=0,
         stream_usage=True,
+        max_retries=3,        # the OpenAI client retries 429 / 5xx with exponential backoff
+        timeout=90,
     )
+
+
+# ---------- Pricing (used by the CLI and the evals, never inside nodes) ----------
+
+REFERENCE_MODEL = "anthropic/claude-haiku-5.5"   # theoretical price when a free model has no paid twin
+_prices: dict | None = None
+
+
+def load_prices() -> dict[str, tuple[float, float]]:
+    """USD per token (prompt, completion) for every OpenRouter model. Fetched once per session."""
+    global _prices
+    if _prices is None:
+        import urllib.request
+        try:
+            with urllib.request.urlopen(f"{OPENROUTER_BASE_URL}/models", timeout=15) as resp:
+                data = json.load(resp)["data"]
+            _prices = {m["id"]: (float(m["pricing"]["prompt"]), float(m["pricing"]["completion"]))
+                       for m in data if float(m["pricing"]["prompt"]) >= 0}
+        except Exception:
+            _prices = {}          # offline: costs are shown as unknown
+    return _prices
+
+
+def cost_of(model: str, tokens_in: int, tokens_out: int) -> tuple[float | None, float | None]:
+    """(actual, theoretical) cost in USD. For a ':free' model the theoretical cost uses the
+    same model without ':free', or REFERENCE_MODEL if there is no paid version."""
+    prices = load_prices()
+
+    def price(model_id):
+        p = prices.get(model_id)
+        return tokens_in * p[0] + tokens_out * p[1] if p else None
+
+    actual = price(model)
+    if model.endswith(":free"):
+        theoretical = price(model[:-len(":free")])
+        if theoretical is None:
+            theoretical = price(REFERENCE_MODEL)
+    else:
+        theoretical = actual
+    return actual, theoretical
+
+
+async def _mcp_tools(root: str) -> list:
+    from langchain_mcp_adapters.client import MultiServerMCPClient
+    return await MultiServerMCPClient(mcp_connections(root)).get_tools()
+
+
+def mcp_tools(root: str) -> list[tuple[str, str]]:
+    """(name, description) of every tool on the local MCP server."""
+    return [(t.name, (t.description or "").strip().splitlines()[0]) for t in asyncio.run(_mcp_tools(root))]
 
 
 def ask_llm(node: str, schema, messages: list, fake):
