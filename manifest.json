@@ -29,10 +29,10 @@
     "framework": "LangGraph",
     "llm_provider": "OpenRouter",
     "supported_models": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.1-flash-lite",
       "nvidia/nemotron-3.5-super-vl:free",
-      "baidu/ernie-5.5-flash-preview:free"
+      "liquid/lfm-3-1.7b:free",
+      "baidu/ernie-5.5-flash-preview:free",
+      "anthropic/claude-haiku-5.5"
     ],
     "features_enabled": { "rag": false, "web_search": false, "code_execution": false, "mcp_support": true },
     "required_permissions": ["local_file_read", "local_file_write"]
@@ -46,6 +46,6 @@
     "input_schema": "messages",
     "hitl": true,
     "env_optional": ["ORGANIZER_MODEL", "LANGSMITH_API_KEY", "LANGSMITH_TRACING", "LANGSMITH_PROJECT"],
-    "default_model": "anthropic/claude-haiku-5.5"
+    "default_model": "nvidia/nemotron-3.5-super-vl:free"
   }
 }

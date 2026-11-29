@@ -24,7 +24,7 @@ def main() -> None:
     common.ensure_api_key()
     truth = common.load_truth()
     folder = common.demo_folder()
-    models = [common.MODELS["free"][0], common.MODELS["paid"][0]]
+    models = (common.MODELS["free"] + common.MODELS["paid"])[:2]
     rows = []
     for task in TASKS:
         for model in models:

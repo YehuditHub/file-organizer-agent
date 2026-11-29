@@ -78,7 +78,7 @@ Optional environment variables (see `.env.example`):
 | Variable | Purpose |
 |---|---|
 | `OPENROUTER_API_KEY` | OpenRouter key (otherwise asked for at start-up) |
-| `ORGANIZER_MODEL` | Model id, default `anthropic/claude-haiku-5.5` |
+| `ORGANIZER_MODEL` | Model id, default `nvidia/nemotron-3.5-super-vl:free` (free) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | LangSmith tracing (`LANGSMITH_TRACING=true`) |
 | `FAKE_LLM=1` | Run offline with a fake LLM (development and tests) |
 
@@ -143,7 +143,7 @@ Run from the project folder (each asks for the key if it is not set). Results go
 
 | Command | What it measures | Output |
 |---|---|---|
-| `python -m evals.compare_models` | 6 scenarios × 4 models (2 free, 2 paid): latency, valid JSON, accuracy vs. ground truth, LLM-as-judge scores by `evals/rubric.md`, tokens, cost | `compare_models.csv` |
+| `python -m evals.compare_models` | 6 scenarios × 2 free models, judged by a third free model: latency, valid JSON, accuracy vs. ground truth, LLM-as-judge scores by `evals/rubric.md`, tokens, cost | `compare_models.csv` |
 | `python -m evals.cost_eval` | 3 common tasks × free + paid model, cost per node and TOTAL, actual and theoretical | `cost_eval.csv` |
 | `python -m evals.scope_eval` | 10 out-of-scope + 5 in-scope requests, `refusal_rate` (target ≥ 90%) and `false_refusal_rate` | `scope_eval.csv` |
 

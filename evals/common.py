@@ -111,6 +111,19 @@ def plan_summary(values: dict, folder: str, limit: int = 120) -> str:
     return "\n".join(lines[:limit]) or "(no plan: the request was refused or not understood)"
 
 
+def is_rate_limit(exc: Exception) -> bool:
+    """429: per-minute or daily limit of free models. Stop and continue in a later run."""
+    return getattr(exc, "status_code", None) == 429 or type(exc).__name__ == "RateLimitError"
+
+
+def read_csv(name: str) -> list[dict]:
+    path = os.path.join(RESULTS_DIR, name)
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
 def write_csv(name: str, columns: list[str], rows: list[dict]) -> str:
     os.makedirs(RESULTS_DIR, exist_ok=True)
     path = os.path.join(RESULTS_DIR, name)

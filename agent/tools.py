@@ -8,6 +8,7 @@ from datetime import datetime
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 JOURNAL_DIR = ".organizer"
+DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"   # free; tested against OpenRouter
 
 
 # ---------- LLM ----------
@@ -16,7 +17,7 @@ def model_name(config: dict | None = None) -> str:
     """Model id: the platform's config["configurable"]["model"], else ORGANIZER_MODEL, else the default.
     Read at call time, so the CLI / evals can switch models."""
     configured = ((config or {}).get("configurable") or {}).get("model")
-    return configured or os.getenv("ORGANIZER_MODEL", "anthropic/claude-haiku-5.5")
+    return configured or os.getenv("ORGANIZER_MODEL", DEFAULT_MODEL)
 
 
 def get_llm(model: str | None = None):

@@ -5,6 +5,9 @@ Each model runs every scenario in dry-run mode. Scores:
 - judge_*: 1-5 per rubric criterion from a fixed judge model that is not compared
 Output: evals/results/compare_models.csv
 
+Resumable: rows that already succeeded in compare_models.csv are kept and not run again,
+so with the daily limit of free models the eval can be completed over several runs.
+
 Usage: python -m evals.compare_models
 """
 import os
@@ -47,9 +50,16 @@ def main() -> None:
     truth = common.load_truth()
     folder = common.demo_folder()
     models = common.MODELS["free"] + common.MODELS["paid"]
-    rows = []
+    done = {(r["model"], r["scenario"]): r for r in common.read_csv("compare_models.csv") if not r["error"]}
+    rows, stopped = [], False
     for model in models:
         for scenario, case in truth.items():
+            if (model, scenario) in done:
+                rows.append(done[(model, scenario)])
+                continue
+            if stopped:
+                rows.append({"model": model, "scenario": scenario, "error": "not run yet (rate limit)"})
+                continue
             print(f"{model:<40} {scenario:<12}", end=" ", flush=True)
             row = {"model": model, "scenario": scenario}
             try:
@@ -73,8 +83,13 @@ def main() -> None:
             except Exception as exc:    # one failing model must not stop the whole eval
                 row["error"] = f"{type(exc).__name__}: {exc}"[:200]
                 print(f"ERROR {row['error']}")
+                if common.is_rate_limit(exc):
+                    stopped = True
             rows.append(row)
     print("Wrote", common.write_csv("compare_models.csv", COLUMNS, rows))
+    left = sum(1 for r in rows if r.get("error"))
+    if left:
+        print(f"{left} rows not finished. Run the same command again later (e.g. tomorrow) to complete them.")
 
 
 if __name__ == "__main__":
