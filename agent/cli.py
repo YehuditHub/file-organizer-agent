@@ -1,4 +1,5 @@
 """Interactive REPL: streams node names, handles HITL interrupts, undo."""
+import getpass
 import os
 import sys
 import uuid
@@ -55,6 +56,9 @@ def ask_approval(details: dict) -> dict:
 
 def ask_user(payload: dict) -> dict:
     """Answer an interrupt payload from the graph."""
+    if payload.get("action") == "clarify":
+        print(f"  {payload['details']['question']}")
+        return {"answer": input("  > ").strip()}
     if payload.get("action") == "choose_fallback":
         return ask_fallback(payload["details"])
     if payload.get("action") == "move_files":
@@ -83,6 +87,8 @@ def run_request(app, folder: str, text: str) -> None:
     values = snapshot.values
     if values.get("error"):
         print(f"[ERROR] {values['error']}")
+    elif values.get("intent") and values["intent"]["status"] == "needs_clarification":
+        print("Still not clear how to sort. Try e.g.: 'sort by type', 'by year', 'home vs. work'.")
     elif values.get("intent") and values["intent"]["status"] != "ok":
         print(values["intent"].get("message") or "This request is out of scope.")
     elif not any(a["action"] == "MOVE" for a in values.get("plan", [])):
@@ -110,6 +116,20 @@ def undo(folder: str) -> None:
         print(f"  [SKIPPED] {s['file']}: {s['error']}")
 
 
+def ensure_api_key() -> None:
+    """No key in the environment -> ask once. Kept in memory for this session only."""
+    if os.getenv("FAKE_LLM") == "1":
+        print("Model: fake (FAKE_LLM=1)")
+        return
+    if not os.getenv("OPENROUTER_API_KEY"):
+        prompt = "OpenRouter API key (input hidden, kept for this session only): "
+        # getpass reads the keyboard directly; with piped input (tests) read stdin instead
+        key = (getpass.getpass(prompt) if sys.stdin.isatty() else input(prompt)).strip()
+        if key:
+            os.environ["OPENROUTER_API_KEY"] = key
+    print(f"Model: {tools.model_name()}")
+
+
 def main() -> None:
     for stream in (sys.stdin, sys.stdout):   # Hebrew also when input is piped (the exe ignores PYTHONIOENCODING)
         if hasattr(stream, "reconfigure"):
@@ -117,6 +137,7 @@ def main() -> None:
     app = builder.compile(checkpointer=MemorySaver())
     folder = os.getcwd()
     print("File Organizer Agent. Type 'help' for commands.")
+    ensure_api_key()
     while True:
         try:
             line = input(f"organizer [{folder}]> ").strip()

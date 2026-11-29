@@ -7,29 +7,52 @@ import sys
 from datetime import datetime
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-DEFAULT_MODEL = os.getenv("ORGANIZER_MODEL", "openai/gpt-4o-mini")  # final choice in milestone 3
 JOURNAL_DIR = ".organizer"
 
 
 # ---------- LLM ----------
 
-def get_llm(fake_responses: list[str]):
-    """Return a chat model. Called inside nodes only, never at import time.
+def model_name() -> str:
+    """Read at call time, so the CLI / evals can switch models with ORGANIZER_MODEL."""
+    return os.getenv("ORGANIZER_MODEL", "anthropic/claude-haiku-5.5")
 
-    FAKE_LLM=1 returns a fake model that answers with `fake_responses` in order,
-    so the graph can run without an API key or network.
-    """
-    if os.getenv("FAKE_LLM") == "1":
-        from langchain_core.language_models.fake_chat_models import FakeListChatModel
-        return FakeListChatModel(responses=fake_responses)
 
+def get_llm():
+    """Return the chat model. Called inside nodes only, never at import time."""
     from langchain_openai import ChatOpenAI
+    key = os.getenv("OPENROUTER_API_KEY")
+    if not key:
+        raise RuntimeError("No OpenRouter API key. Restart and enter it, or set OPENROUTER_API_KEY.")
     return ChatOpenAI(
-        model=DEFAULT_MODEL,
+        model=model_name(),
         base_url=OPENROUTER_BASE_URL,
-        api_key=os.environ["OPENROUTER_API_KEY"],
+        api_key=key,
+        temperature=0,
         stream_usage=True,
     )
+
+
+def ask_llm(node: str, schema, messages: list, fake):
+    """One structured LLM call.
+
+    Returns (parsed, message): `parsed` is a `schema` instance, or None if the answer was
+    not valid. `message` is an AIMessage named after the node, holding the answer as JSON
+    and the call's usage_metadata, so the CLI can compute cost per node.
+    FAKE_LLM=1 skips the network and returns `fake` (a `schema` instance or a callable
+    that builds one), so the graph runs offline.
+    """
+    from langchain_core.messages import AIMessage
+
+    if os.getenv("FAKE_LLM") == "1":
+        parsed = fake() if callable(fake) else fake
+        return parsed, AIMessage(parsed.model_dump_json(), name=node)
+
+    llm = get_llm().with_structured_output(schema, include_raw=True)
+    out = llm.invoke(messages)
+    raw, parsed = out["raw"], out["parsed"]
+    content = parsed.model_dump_json() if parsed else str(out.get("parsing_error"))
+    return parsed, AIMessage(content, name=node, usage_metadata=raw.usage_metadata,
+                             response_metadata={"model_name": model_name()})
 
 
 # ---------- MCP client ----------

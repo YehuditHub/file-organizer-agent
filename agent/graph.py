@@ -9,6 +9,7 @@ builder = StateGraph(State)
 
 builder.add_node("intake", nodes.intake)
 builder.add_node("scope_intent", nodes.scope_intent)
+builder.add_node("clarify", nodes.clarify)
 builder.add_node("scan", nodes.scan)
 builder.add_node("classify", nodes.classify)
 builder.add_node("plan", nodes.plan)
@@ -22,7 +23,9 @@ builder.add_edge(START, "intake")
 builder.add_conditional_edges("intake", nodes.route_after_intake,
                               {"scope_intent": "scope_intent", "end": END})
 builder.add_conditional_edges("scope_intent", nodes.route_after_scope,
-                              {"scan": "scan", "end": END})
+                              {"scan": "scan", "clarify": "clarify", "end": END})
+builder.add_conditional_edges("clarify", nodes.route_on_error("scope_intent"),
+                              {"scope_intent": "scope_intent", "end": END})
 builder.add_conditional_edges("scan", nodes.route_on_error("classify"),
                               {"classify": "classify", "end": END})
 builder.add_edge("classify", "plan")
