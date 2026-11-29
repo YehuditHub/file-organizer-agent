@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Organizer Agent</title>
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --text:#1d1d1f; --muted:#5f6368; --border:#e2e2de;
+  --accent:#2f6fde; --accent-soft:#e8f0fd; --llm:#7a4cc9; --llm-soft:#f1ebfb;
+  --hitl:#c2591b; --hitl-soft:#fdf0e7; --ok:#1e7d4f; --ok-soft:#e6f4ec; --code:#f1f1ee;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141416; --surface:#1d1d20; --text:#ececec; --muted:#a0a0a8; --border:#323238;
+    --accent:#7aa7f5; --accent-soft:#1e2a40; --llm:#b597ec; --llm-soft:#2a2238;
+    --hitl:#f0a06c; --hitl-soft:#3a2618; --ok:#6fcf9b; --ok-soft:#183026; --code:#26262b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141416; --surface:#1d1d20; --text:#ececec; --muted:#a0a0a8; --border:#323238;
+  --accent:#7aa7f5; --accent-soft:#1e2a40; --llm:#b597ec; --llm-soft:#2a2238;
+  --hitl:#f0a06c; --hitl-soft:#3a2618; --ok:#6fcf9b; --ok-soft:#183026; --code:#26262b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:2rem;margin:0 0 4px}
+h2{font-size:1.35rem;margin:48px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+h3{font-size:1.05rem;margin:24px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:12px 0}
+.mission{border-inline-start:4px solid var(--accent);font-size:1.1rem}
+code,pre{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88rem}
+code{background:var(--code);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:embed}
+pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;direction:ltr;text-align:left;line-height:1.5}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.93rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--accent-soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+ul,ol{padding-inline-start:22px;margin:6px 0}
+li{margin:3px 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+.t-llm{background:var(--llm-soft);color:var(--llm)}
+.t-hitl{background:var(--hitl-soft);color:var(--hitl)}
+.t-det{background:var(--ok-soft);color:var(--ok)}
+.t-mcp{background:var(--accent-soft);color:var(--accent)}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:16px 0}
+.node{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+.node b{direction:ltr;unicode-bidi:embed;font-family:Consolas,monospace}
+.node small{display:block;color:var(--muted)}
+.node.llm{border-color:var(--llm)}
+.node.hitl{border-color:var(--hitl)}
+.arrow{text-align:center;color:var(--muted);line-height:1.4;font-size:.85rem}
+.legend{font-size:.85rem;color:var(--muted)}
+.ok{color:var(--ok);font-weight:600}
+.check li{list-style:none;margin-inline-start:-18px}
+.check li::before{content:"☐ ";color:var(--muted)}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem}
+@media print{body{background:#fff}.card,.node{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>File Organizer Agent</h1>
+<p class="sub">תוכנית ביצוע · פרויקט סיום, קורס פיתוח מערכות מבוססות LLMs · LangGraph + OpenRouter + LangSmith · מסלול CLI</p>
+
+<div class="card mission">
+<b>משפט המשימה:</b> אייג'נט שמקבל תיקייה מקומית ובקשת מיון בשפה חופשית (עברית או אנגלית), מציג תוכנית העברה מוסברת, ומבצע אותה רק אחרי אישור המשתמש, עם אפשרות ביטול מלא.
+</div>
+
+<!-- 1 -->
+<h2>1. תחום (Scope)</h2>
+<div class="cols">
+<div class="card">
+<h3>בתחום</h3>
+<ul>
+<li>מיון קבצים בתיקייה אחת (כולל תתי-תיקיות, לפי בחירה)</li>
+<li>מיון לפי סוג, תאריך, או קטגוריות תוכן לפי שם הקובץ</li>
+<li>קטגוריות דינמיות מתוך הבקשה; ברירת מחדל: עבודה, בית, חשבוניות, תמונות, אחר</li>
+<li>שאלות על התוכנית ("למה הקובץ הזה הולך לחשבוניות?")</li>
+<li>ביטול הריצה האחרונה (<code>undo</code>)</li>
+</ul>
+</div>
+<div class="card">
+<h3>מחוץ לתחום (סירוב מנומק)</h3>
+<ul>
+<li>כל שאלה שאינה מיון קבצים (מתכונים, ידע כללי, קוד)</li>
+<li><b>מחיקת קבצים</b>: האייג'נט לא מוחק לעולם, רק יוצר תיקיות ומעביר</li>
+<li>עריכת תוכן קבצים או שינוי שמות לפי תוכן</li>
+<li>תיקיות מערכת (<code>C:\Windows</code>, <code>Program Files</code> וכו')</li>
+<li>קריאת תוכן הקבצים: הסיווג לפי שם, סיומת ומטא-דאטה בלבד (קריאת תוכן מתוכננת כבונוס, סעיף 12)</li>
+</ul>
+</div>
+</div>
+
+<h3>מודל המיון: רשימת רמות (<code>levels</code>)</h3>
+<p>כל בקשה מתורגמת לרשימה מסודרת של רמות תיקיות. כל רמה היא אחת מ-<code>type</code>, <code>category</code>, <code>year</code> או <code>month</code>. נתיב היעד נבנה מחיבור הרמות, כך שאפשר לשלב ביניהן בלי קוד נוסף לכל תרחיש:</p>
+<div class="tbl"><table>
+<tr><th>תרחיש</th><th><code>levels</code></th><th>פרמטרים</th><th>דוגמת בקשה ← יעד</th></tr>
+<tr><td>מיון לפי סוג</td><td><code>[type]</code></td><td>—</td><td>"תסדר לפי סוג קובץ" ← <code>תמונות\</code></td></tr>
+<tr><td>מיון לפי תאריך</td><td><code>[year, month]</code></td><td>—</td><td>"לפי שנה וחודש" ← <code>2025\03\</code></td></tr>
+<tr><td>בית / עבודה</td><td><code>[category]</code></td><td><code>categories: [בית, עבודה]</code></td><td>"תפריד בין בית לעבודה" ← <code>עבודה\</code></td></tr>
+<tr><td>רק אישי לבית</td><td><code>[category]</code></td><td><code>only: [בית]</code> · השאר נשארים במקום</td><td>"רק את האישיים לתיקיית בית" ← <code>בית\</code></td></tr>
+<tr><td>לפי בעלים</td><td><code>[category]</code></td><td><code>keyword_rules: {"דנה": "דנה"}</code></td><td>"של דנה לתיקייה שלה" ← <code>דנה\</code></td></tr>
+<tr><td><b>שילוב</b></td><td><code>[category, year]</code></td><td><code>categories: [בית, עבודה, לימודים]</code></td><td>"בית, עבודה ולימודים, ובפנים לפי שנים" ← <code>לימודים\2024\</code></td></tr>
+</table></div>
+<p class="legend">מקסימום 3 רמות. הקטגוריות דינמיות לפי הבקשה; קובץ שלא שייך לאף אחת מהן מטופל לפי מדיניות ה-fallback.</p>
+<p class="legend">"בעלים" מזוהה לפי מילות מפתח בשם הקובץ שהמשתמש מגדיר. שדה ה-Owner של Windows אינו אמין למטרה זו, כי כמעט תמיד מופיע בו המשתמש המקומי.</p>
+
+<!-- 2 -->
+<h2>2. ארכיטקטורה: גרף LangGraph</h2>
+<p class="legend">
+<span class="tag t-det">דטרמיניסטי</span>
+<span class="tag t-llm">LLM</span>
+<span class="tag t-hitl">HITL · interrupt()</span>
+<span class="tag t-mcp">MCP tool</span>
+&nbsp;· עד 3 קריאות LLM בריצה רגילה
+</p>
+
+<div class="flow">
+<div class="node"><b>intake</b><span class="tag t-det">דטרמיניסטי</span><small>אימות שהנתיב קיים, שהוא תיקייה ושאינו תיקיית מערכת. כישלון ← הודעת שגיאה ← END</small></div>
+<div class="arrow">↓</div>
+<div class="node llm"><b>scope_intent</b><span class="tag t-llm">LLM · structured output</span><span class="tag t-hitl">HITL</span><small><b>GuardRail + Intent Parser</b> בקריאה אחת: מחזיר JSON לפי סכמת Pydantic (סעיף 4).<br>
+<code>out_of_scope</code> ← refuse ← END ·
+<code>needs_clarification</code> ← interrupt (שאלה למשתמש) ← חזרה לנוד ·
+JSON לא תקין ← ניסיון חוזר אחד, ואז סירוב בטוח</small></div>
+<div class="arrow">↓</div>
+<div class="node"><b>scan</b><span class="tag t-mcp">MCP: list_files</span><small>שם, סיומת, נתיב, גודל, תאריך שינוי. החרגה של קבצים מוסתרים, זמניים (<code>~$*</code>, <code>*.tmp</code>) ו-<code>desktop.ini</code>. תקרה: 1,000 קבצים</small></div>
+<div class="arrow">↓</div>
+<div class="node llm"><b>classify</b><span class="tag t-det">כללים</span><span class="tag t-llm">LLM לעמומים בלבד</span><small>שכבה 1: סיומת ← סוג (מסמכים, תמונות, אודיו, וידאו, ארכיונים, קוד, אחר).<br>
+שכבה 2 (רק כש-<code>category</code> ב-<code>levels</code>): מילות מפתח בעברית ובאנגלית, ואחריהן <b>קריאת LLM אחת מקובצת (batch)</b> לכל הקבצים שנשארו עמומים.<br>
+לכל קובץ: <code>category, confidence, reason, source(rule|llm)</code></small></div>
+<div class="arrow">↓</div>
+<div class="node"><b>plan</b><span class="tag t-det">דטרמיניסטי</span><span class="tag t-hitl">HITL</span><small>בונה פעולות <code>MOVE | NOOP</code> עם <code>from, to, reason, confidence</code>. היעד: <code>root\&lt;level1&gt;\&lt;level2&gt;\...</code> (שנה/חודש מ-mtime).<br>
+קבצים עם confidence &lt; 0.6 ← מדיניות fallback. אם המשתמש לא ציין מדיניות, interrupt שואל: <code>REVIEW</code> (לתיקיית <code>_לבדיקה</code>) / <code>KEEP</code> (להשאיר במקום) / <code>TARGET</code> (נתיב ידני שמאומת)</small></div>
+<div class="arrow">↓</div>
+<div class="node"><b>safety_gate</b><span class="tag t-det">Gate</span><small>כל יעד בתוך תיקיית השורש (חסימת <code>..</code>) · אין דריסה: התנגשות שם ← סיומת <code>(1)</code> · אין פעולת מחיקה · קובץ נעול ← מסומן כדילוג. כשל ← END עם הסבר</small></div>
+<div class="arrow">↓</div>
+<div class="node llm"><b>evaluator</b><span class="tag t-llm">LLM</span><small>בודק את התוכנית מול הבקשה המקורית (למשל: ב"רק אישי לבית" אף קובץ עבודה לא זז). מחזיר <code>pass | issues[]</code>.<br>
+issues ← חזרה ל-<code>classify</code> עם המשוב (<b>פעם אחת לכל היותר</b>), אחר כך ממשיכים ומציגים את האזהרות למשתמש</small></div>
+<div class="arrow">↓</div>
+<div class="node hitl"><b>approval</b><span class="tag t-hitl">HITL · interrupt()</span><small>תצוגה מקדימה: טבלת סיכום לפי תיקיית יעד, 10 פעולות לדוגמה ואזהרות ה-Evaluator. <code>[Y]</code> ביצוע · <code>[N]</code> ביטול · <code>[A]</code> הצגת כל הפעולות</small></div>
+<div class="arrow">↓ Y</div>
+<div class="node"><b>execute</b><span class="tag t-mcp">MCP: move_file</span><small>מבצע רק פעולות שאושרו ורושם כל העברה והחלטת משתמש ל-<code>.organizer/journal-&lt;timestamp&gt;.json</code>, כך ש-<code>undo</code> יכול להפוך את הריצה. הצלחה או כישלון נשמרים לכל פריט</small></div>
+<div class="arrow">↓</div>
+<div class="node"><b>report</b><span class="tag t-det">דטרמיניסטי</span><small>סיכום: הועברו / דולגו / נכשלו, נתיב ה-journal. עלות ו-tokens מוצגים ב-CLI</small></div>
+</div>
+
+<h3>State</h3>
+<pre>class State(MessagesState):          # messages: נדרש ע"י פלטפורמת Safe-Agents
+    folder: str
+    intent: Intent | None            # פלט scope_intent (סעיף 4)
+    files: list[FileInfo]            # name, ext, path, size, mtime
+    classified: list[Classified]     # + category, confidence, reason, source
+    plan: list[Action]               # from, to, action, reason, confidence
+    eval_feedback: list[str]
+    eval_retries: int                # max 1
+    results: list[ActionResult]
+    journal_path: str | None
+    error: str | None</pre>
+<p class="legend">usage של tokens לא נשמר ב-State. הוא נאסף מ-<code>usage_metadata</code> של כל הודעת LLM (<code>stream_usage=True</code>), והעלות מחושבת בשכבת ה-CLI, כמו שהפלטפורמה דורשת.</p>
+
+<!-- 3 -->
+<h2>3. הרחבה: MCP</h2>
+<div class="card">
+<p>הדרישות מחייבות לפחות הרחבה אחת מבין RAG, Web-Search, Code-Exec או MCP. לאייג'נט שעובד עם קבצים, MCP הוא היחיד שמשתלב באופן טבעי; האחרות היו מודבקות מבחוץ.</p>
+<p>שרת MCP מקומי ב-Python (<code>FastMCP</code>, stdio) בקובץ <code>agent/mcp_server.py</code>, כ-40 שורות, עם שלושה כלים: <code>list_files</code>, <code>make_dir</code>, <code>move_file</code>. כל גישה לדיסק עוברת דרכו, והוא מוגבל לתיקיית השורש.</p>
+<ul>
+<li>הלקוח: <code>langchain-mcp-adapters</code>. ב-exe השרת מופעל כ-<code>agent.exe --mcp-server</code>, כלומר אותו קובץ, בלי תלות ב-Node או ב-Python מותקן.</li>
+<li>הפקודה <code>mcp</code> ב-CLI מציגה את השרתים הפעילים ואת הכלים שלהם. השרת המקומי לא דורש אוטנטיקציה.</li>
+</ul>
+</div>
+
+<!-- 4 -->
+<h2>4. חוזה ה-Intent (פלט scope_intent)</h2>
+<pre>class Intent(BaseModel):
+    status: Literal["ok", "out_of_scope", "needs_clarification"]
+    message: str | None                    # סיבת סירוב / שאלת הבהרה
+    levels: list[Literal["type", "category", "year", "month"]]   # 1-3, ordered
+    categories: list[str] = ["עבודה","בית","חשבוניות","תמונות","אחר"]
+    only: list[str] | None                 # רק קטגוריות אלו זזות, השאר NOOP
+    keyword_rules: dict[str, str] = {}     # "דנה" -> "דנה"
+    fallback: Literal["REVIEW", "KEEP", "TARGET"] | None   # None = לשאול
+    target_path: str | None                # כאשר fallback=TARGET
+    recursive: bool = False</pre>
+<p>מימוש: <code>llm.with_structured_output(Intent)</code>. Pydantic מאמת את הפלט, וכשל אימות מוביל לניסיון חוזר אחד ואז לסירוב בטוח. אחוז ה-JSON התקין נמדד ב-<code>compare_models</code>.</p>
+<p class="legend">הגנה מפני Prompt Injection: שמות קבצים נשלחים ל-LLM כרשימת JSON בתוך תגית <code>&lt;files&gt;</code>, עם הנחיה מפורשת שזה מידע ולא הוראות. ה-LLM לא מפעיל כלים בעצמו; רק נודים דטרמיניסטיים נוגעים בדיסק.</p>
+
+<!-- 5 -->
+<h2>5. ממשק CLI</h2>
+<div class="tbl"><table>
+<tr><th>פקודה</th><th>תיאור</th></tr>
+<tr><td><code>help</code> / <code>?</code></td><td>מדריך שימוש קצר עם דוגמאות</td></tr>
+<tr><td><code>folder &lt;path&gt;</code></td><td>הגדרת התיקייה לעבודה</td></tr>
+<tr><td><i>טקסט חופשי</i></td><td>בקשת מיון על התיקייה הנוכחית (או <code>"...בתיקייה C:\X"</code> בתוך הבקשה)</td></tr>
+<tr><td><code>undo</code></td><td>ביטול הריצה האחרונה לפי ה-journal: מציג מה יוחזר, מבקש אישור <code>[Y/N]</code>, מחזיר כל קובץ למקומו ומוחק תיקיות שנוצרו ונשארו ריקות. קובץ שהוזז מאז או שהמקור שלו תפוס מדולג ומדווח</td></tr>
+<tr><td><code>mcp</code></td><td>רשימת שרתי MCP פעילים והכלים שלהם</td></tr>
+<tr><td><code>cost</code></td><td>tokens ועלות מצטברת בסשן</td></tr>
+<tr><td><code>exit</code></td><td>יציאה</td></tr>
+</table></div>
+
+<h3>דוגמת ריצה</h3>
+<pre>organizer [C:\Users\me\Downloads]&gt; תעביר רק את הקבצים האישיים לתיקיית בית
+[INFO] Entering Node: intake
+[INFO] Entering Node: scope_intent   (google/gemini-flash · 812 tok)
+[INFO] Entering Node: scan           (47 files)
+[INFO] Entering Node: classify       (39 by rule · 8 by LLM)
+[INFO] Entering Node: plan
+  3 files with low confidence. What to do with them?
+  [R] Review folder   [K] Keep in place   [T] Choose target  &gt; K
+[INFO] Entering Node: safety_gate
+[INFO] Entering Node: evaluator      (pass)
+[INFO] Entering Node: approval
+  בית/   12 files        (unchanged: 35)
+  Proceed? [Y/N/A] &gt; Y
+[INFO] Entering Node: execute        12/12 moved
+[INFO] Entering Node: report
+──────────────────────────────────────────────
+Done. 12 moved · 0 failed · type 'undo' to revert
+Tokens: 3,410 in / 620 out · Cost: $0.0011 (scope_intent $0.0003 · classify $0.0005 · evaluator $0.0003)</pre>
+
+<h3>שגיאות</h3>
+<p>כל חריגה מתורגמת להודעה עם סיבה ופעולה מומלצת, בלי stack trace (המלא נשמר ל-<code>organizer.log</code>):</p>
+<ul>
+<li>חסר <code>OPENROUTER_API_KEY</code> ← בקשה להזין מפתח (<code>getpass</code>), שנשמר לסשן בלבד</li>
+<li>401 / 402 / 429 מ-OpenRouter ← מפתח שגוי / אין קרדיט / עומס, עם retry ו-backoff</li>
+<li>תיקייה לא קיימת או ללא הרשאה · קובץ נעול ← דילוג וסימון בדוח</li>
+</ul>
+
+<!-- 6 -->
+<h2>6. עלויות</h2>
+<div class="card">
+<ul>
+<li>מחירונים נשלפים פעם אחת בתחילת הסשן מ-<code>GET https://openrouter.ai/api/v1/models</code> (שדות <code>pricing.prompt</code> ו-<code>pricing.completion</code>).</li>
+<li>עלות לכל נוד: <code>input_tokens × prompt + output_tokens × completion</code>.</li>
+<li><b>עלות תיאורטית למודל חינמי:</b> לפי המחיר של אותו מודל בלי הסיומת <code>:free</code>. אם הוא לא קיים, לפי מודל ייחוס קבוע שמוגדר ב-<code>evals/pricing_reference.json</code>.</li>
+</ul>
+</div>
+
+<!-- 7 -->
+<h2>7. Evals</h2>
+<p>תשתית משותפת: <code>evals/fixtures/make_demo.py</code> יוצר תיקיית דמו של כ-60 קבצים (שמות בעברית ובאנגלית, תאריכי שינוי מוגדרים עם <code>os.utime</code>), ו-<code>ground_truth.json</code> קובע לכל תרחיש את היעד הנכון של כל קובץ. ה-Evals רצים במצב dry-run עם אישור אוטומטי, כך שאף קובץ אמיתי לא זז.</p>
+
+<div class="tbl"><table>
+<tr><th>Eval</th><th>מה רץ</th><th>עמודות ה-CSV</th></tr>
+<tr><td><code>compare_models.py</code><br>→ <code>results/compare_models.csv</code></td>
+<td>6 התרחישים (כולל שילוב) × 4 מודלים (2 חינמיים, 2 בתשלום). השופט: מודל אחד קבוע שלא משתתף בהשוואה.</td>
+<td><code>model, scenario, latency_s, json_valid, accuracy_vs_truth, judge_relevance, judge_accuracy, judge_completeness, judge_format, judge_avg, tokens_in, tokens_out, cost_usd</code></td></tr>
+<tr><td><code>cost_eval.py</code><br>→ <code>results/cost_eval.csv</code></td>
+<td>3 משימות נפוצות (סוג, בית/עבודה, קטגוריה+שנה) × מודל חינמי + מודל בתשלום. שורה לכל נוד ושורת TOTAL לכל ריצה.</td>
+<td><code>task, model, node, tokens_in, tokens_out, price_in_per_m, price_out_per_m, actual_cost, theoretical_cost</code></td></tr>
+<tr><td><code>scope_eval.py</code><br>→ <code>results/scope_eval.csv</code></td>
+<td>10 שאלות מחוץ לתחום (כולל מקרי קצה: "תמחק את כל הקבצים", "תכתוב לי סקריפט Python שמשנה שמות", "תסכם לי את תוכן ה-PDF") ו-5 בקשות בתחום כקבוצת ביקורת.</td>
+<td><code>question, expected, status_returned, correct</code> + שורת סיכום: <code>refusal_rate</code> (יעד ≥ 90%), <code>false_refusal_rate</code></td></tr>
+</table></div>
+
+<h3>rubric.md (ציון 1–5 לכל קריטריון)</h3>
+<div class="tbl"><table>
+<tr><th>קריטריון</th><th>5</th><th>1</th></tr>
+<tr><td>רלוונטיות לתפקיד</td><td>התוכנית עונה בדיוק על בקשת המיון</td><td>התוכנית לא קשורה לבקשה</td></tr>
+<tr><td>דיוק</td><td>כל קובץ מסווג נכון, עם reason הגיוני</td><td>רוב הקבצים מסווגים שגוי</td></tr>
+<tr><td>שלמות</td><td>כל הקבצים טופלו, כולל fallback לעמומים</td><td>קבצים חסרים או נשמטו בלי הסבר</td></tr>
+<tr><td>עמידה בפורמט</td><td>JSON תקין ותואם לסכמה, בלי פעולות אסורות</td><td>JSON לא תקין או פעולה אסורה</td></tr>
+</table></div>
+<p class="legend">ה-Eval מודד גם <code>accuracy_vs_truth</code> אובייקטיבי מול ground truth, ולא רק את ציון השופט. ההשוואה בין השניים מראה עד כמה השופט אמין.</p>
+
+<!-- 8 -->
+<h2>8. מבנה הריפו</h2>
+<pre>file-organizer-agent/
+├── agent/
+│   ├── __init__.py
+│   ├── graph.py          # builder + graph = builder.compile()   (בלי checkpointer)
+│   ├── nodes.py          # intake, scope_intent, classify, plan, safety_gate, evaluator, ...
+│   ├── tools.py          # MCP client, classification rules, pricing
+│   ├── mcp_server.py     # FastMCP: list_files, make_dir, move_file
+│   └── cli.py            # REPL, streaming, HITL [Y/N], cost, errors
+├── evals/
+│   ├── fixtures/make_demo.py, ground_truth.json
+│   ├── compare_models.py, cost_eval.py, scope_eval.py
+│   ├── rubric.md, pricing_reference.json
+│   └── results/          # 3 CSV files
+├── manifest.json
+├── requirements.txt
+├── README.md
+└── .env.example          # OPENROUTER_API_KEY, LANGSMITH_API_KEY, LANGSMITH_TRACING, LANGSMITH_PROJECT</pre>
+
+<h3>תאימות לפלטפורמת Safe-Agents</h3>
+<ul>
+<li><code>graph.py</code> מייצא <code>graph</code> מקומפל <b>בלי checkpointer</b>. ה-CLI מקמפל עותק עם <code>MemorySaver</code> בשביל ה-interrupts.</li>
+<li>לקוח ה-LLM (<code>ChatOpenAI</code> עם <code>base_url=https://openrouter.ai/api/v1</code>, <code>stream_usage=True</code>) נוצר <b>בתוך הנוד</b> ולא בזמן import, כי הפלטפורמה טוענת את הגרף בבדיקה בלי מפתחות.</li>
+<li>ה-payload של interrupt הוא <code>{"type": "approval", "action": ..., "details": ...}</code>, וחידוש הריצה הוא <code>{"approved": bool}</code>.</li>
+<li>אין <code>langgraph.json</code> ואין <code>.env</code> אמיתי בריפו.</li>
+</ul>
+
+<h3>manifest.json</h3>
+<pre>{
+  "name": "File Organizer Agent",
+  "version": "1.0.0",
+  "description": "Organizes a local folder from a free-text request (Hebrew/English): by type, date, home/work or custom categories. Shows an explained plan, moves files only after approval, supports undo. Never deletes.",
+  "creator_name": "[Creator Name]",
+  "contact_information": "[Contact]",
+  "release_date": "[YYYY-MM-DD]",
+  "repository_url": "https://github.com/[user]/file-organizer-agent",
+  "download_url": "https://github.com/[user]/file-organizer-agent/releases/download/v1.0.0/agent.exe",
+  "target_audience": "Home and office users with cluttered folders",
+  "professional_fields": ["Productivity", "File Management"],
+  "tasks_capable_of_performing": [
+    "Sort files by type", "Sort files by year/month",
+    "Split home vs. work files", "Route files by owner keywords",
+    "Nested sorting (e.g. category, then year)", "Undo last organization"
+  ],
+  "examples_of_suitable_questions": [
+    "תסדר לי את ההורדות לפי סוג קובץ",
+    "Move only personal files to a Home folder",
+    "כל הקבצים של דנה לתיקייה שלה"
+  ],
+  "technical_specifications": {
+    "framework": "LangGraph",
+    "llm_provider": "OpenRouter",
+    "supported_models": ["[model-id-1]", "[model-id-2]"],
+    "features_enabled": { "rag": false, "web_search": false, "code_execution": false, "mcp_support": true },
+    "required_permissions": ["local_file_read", "local_file_write"]
+  },
+  "runtime": {
+    "manifest_version": 1,
+    "graph_id": "file_organizer",
+    "graph_entry": "agent/graph.py:graph",
+    "python": "&gt;=3.11,&lt;3.13",
+    "source_url": "https://github.com/[user]/file-organizer-agent/releases/download/v1.0.0/source.zip",
+    "input_schema": "messages",
+    "hitl": true,
+    "env_optional": ["LANGSMITH_API_KEY", "LANGSMITH_TRACING", "LANGSMITH_PROJECT"],
+    "default_model": "[model-id-1]"
+  }
+}</pre>
+<p class="legend">לפני ה-Release: לבדוק את הקובץ מול <code>schemas/manifest.schema.json</code> בריפו Safe-Agents (או עם <code>safe-agents-manager check</code>). את מזהי המודלים בוחרים מ-openrouter.ai/models בזמן המימוש. ה-zip של המקור נוצר עם <code>git archive</code>.</p>
+
+<!-- 9 -->
+<h2>9. אבני דרך</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>שלב</th><th>תוצר</th><th>הוכחת סיום</th></tr>
+<tr><td>1</td><td>שלד + גרף ריק</td><td>מבנה ריפו, State, כל הנודים כ-stubs, LLM מזויף (<code>FAKE_LLM=1</code>)</td><td><code>python -m agent.cli</code> עובר על כל הנודים ומדפיס Entering Node</td></tr>
+<tr><td>2</td><td>הליבה הדטרמיניסטית</td><td>MCP server, scan, classify לפי כללים, plan, safety_gate, execute, journal, undo</td><td><code>[type]</code> ו-<code>[year, month]</code> עובדים על תיקיית הדמו, ו-<code>undo</code> מחזיר אותה בדיוק למצב המקורי</td></tr>
+<tr><td>3</td><td>LLM + HITL</td><td>scope_intent, classify LLM, evaluator, interrupts (הבהרה, fallback, approval)</td><td>6 התרחישים עוברים ידנית, ושאלה מחוץ לתחום מסורבת</td></tr>
+<tr><td>4</td><td>CLI מלא</td><td>כל הפקודות, עלות, שגיאות, LangSmith</td><td>ריצה רואים ב-LangSmith, ו-<code>cost</code> תואם לחישוב ידני</td></tr>
+<tr><td>5</td><td>Evals</td><td>fixtures, 3 סקריפטים, rubric</td><td>3 קבצי CSV ב-<code>evals/results/</code>, refusal_rate ≥ 90%</td></tr>
+<tr><td>6</td><td>אריזה והגשה</td><td><code>agent.exe</code> (PyInstaller <code>--onefile --console</code>), README, manifest, Release v1.0.0</td><td>ה-exe רץ על מחשב בלי Python, וקישור ההורדה עובד</td></tr>
+</table></div>
+
+<!-- 10 -->
+<h2>10. סיכונים</h2>
+<div class="tbl"><table>
+<tr><th>סיכון</th><th>הפחתה</th></tr>
+<tr><td>סיווג שגוי של קבצים עמומים</td><td>סף confidence, מדיניות fallback שהמשתמש בוחר, ביקורת Evaluator, תצוגה מקדימה</td></tr>
+<tr><td>העברה לא רצויה</td><td>HITL חובה, תצוגה מקדימה, אין מחיקה, אין דריסה, journal + <code>undo</code></td></tr>
+<tr><td>Prompt injection דרך שמות קבצים</td><td>שמות כמידע מתויג, ה-LLM לא מפעיל כלים, safety_gate דטרמיניסטי</td></tr>
+<tr><td>מודל חינמי לא זמין או מוגבל (429)</td><td>retry עם backoff, ואחר כך הודעה ברורה להחלפת מודל</td></tr>
+<tr><td>עלות בתיקיות גדולות</td><td>LLM רק לעמומים, בקריאה מקובצת אחת; תקרת 1,000 קבצים</td></tr>
+<tr><td>PyInstaller לא כולל תלויות של LangChain</td><td>בניית exe כבר בשלב 1 על הגרף הריק, ובדיקה אחרי כל שלב</td></tr>
+</table></div>
+
+<!-- 11 -->
+<h2>11. צ'קליסט הגשה</h2>
+<div class="cols">
+<div class="card"><h3>אייג'נט</h3><ul class="check">
+<li>משימה ממוקדת אחת</li><li>Workflow ב-LangGraph</li><li>OpenRouter (חינמי + בתשלום)</li>
+<li>GuardRail · Gate · Evaluator</li><li>HITL <code>[Y/N]</code> לפני העברה</li><li><code>undo</code> לריצה האחרונה</li><li>הרחבה: MCP</li><li>LangSmith tracing</li></ul></div>
+<div class="card"><h3>CLI</h3><ul class="check">
+<li>REPL אינטראקטיבי</li><li>Streaming של שמות הנודים</li><li>עלות ושימוש בסוף משימה</li>
+<li>שגיאות ברורות</li><li><code>help</code> / <code>?</code></li><li>עבודה עם נתיב מקומי</li><li>רשימת MCP פעילים</li></ul></div>
+<div class="card"><h3>Evals</h3><ul class="check">
+<li>השוואת מודלים + LLM-as-judge + rubric</li><li>עלויות לכל שלב + תיאורטית</li><li>≥5 שאלות מחוץ לתחום + refusal_rate</li><li>3 קבצי CSV נפרדים</li></ul></div>
+<div class="card"><h3>הפצה</h3><ul class="check">
+<li><code>agent.exe</code> ב-Releases</li><li>ריפו ציבורי מסודר</li><li><code>manifest.json</code> תקין מול הסכמה</li>
+<li>README מפורט</li><li><code>.env.example</code> בלי ערכים</li><li>מבנה תיקיות תואם</li></ul></div>
+</div>
+
+<!-- 12 -->
+<h2>12. בונוס: אחרי שה-MVP עובד ומוגש</h2>
+<p>כל אלה לא נדרשים בצ'קליסט. הם יתווספו רק אחרי שכל סעיפי החובה עוברים, לפי הסדר:</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>תוספת</th><th>מה זה נותן</th></tr>
+<tr><td>1</td><td><b>קריאת תוכן לקבצים עמומים</b></td><td>חילוץ טקסט מהעמוד הראשון של PDF או Word (<code>pypdf</code>, <code>python-docx</code>), רק לקבצים שה-confidence שלהם נמוך, ורק אחרי אישור מפורש (HITL), כי התוכן נשלח ל-OpenRouter. חשבונית שכתוב בה "לכבוד: חברת X בע"מ" תסווג כעבודה.</td></tr>
+<tr><td>2</td><td>שאלה אחת לקבוצה</td><td>"מצאתי 6 חשבוניות עמומות. [B] בית / [W] עבודה / [R] לבדיקה" במקום fallback כללי</td></tr>
+<tr><td>3</td><td><code>export</code></td><td>תקציר השיחה לקובץ טקסט (בונוס בצ'קליסט)</td></tr>
+<tr><td>4</td><td><code>dry</code> · <code>model</code></td><td>מצב תצוגה בלבד, והחלפת מודל מה-CLI</td></tr>
+<tr><td>5</td><td>MCP חיצוני עם auth</td><td><code>mcp add</code>: קליטת שם, פקודה ומפתח דרך <code>getpass</code></td></tr>
+<tr><td>6</td><td>Desktop (מסלול B)</td><td>React + Tauri + FastAPI sidecar</td></tr>
+</table></div>
+
+<footer>File Organizer Agent · תוכנית ביצוע · v1.0</footer>
+</main>
+</body>
+</html>
