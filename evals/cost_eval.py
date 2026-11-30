@@ -5,6 +5,8 @@ shows what the same tokens would cost at the paid price (same model without ':fr
 or the reference model from pricing_reference.json).
 Output: evals/results/cost_eval.csv
 
+Resumable: (task, model) runs that already succeeded in cost_eval.csv are kept and not run again.
+
 Usage: python -m evals.cost_eval
 """
 from agent import tools
@@ -25,9 +27,14 @@ def main() -> None:
     truth = common.load_truth()
     folder = common.demo_folder()
     models = (common.MODELS["free"] + common.MODELS["paid"])[:2]
+    old = common.read_csv("cost_eval.csv")
+    ok = {(r["task"], r["model"]) for r in old if r["node"] == "TOTAL" and not r["error"]}
     rows = []
     for task in TASKS:
         for model in models:
+            if (task, model) in ok:
+                rows += [r for r in old if (r["task"], r["model"]) == (task, model)]
+                continue
             print(f"{task:<10} {model}", flush=True)
             price_in, price_out = per_million(model)
             try:

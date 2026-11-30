@@ -30,7 +30,7 @@
     "llm_provider": "OpenRouter",
     "supported_models": [
       "nvidia/nemotron-3.5-super-vl:free",
-      "liquid/lfm-3-1.7b:free",
+      "particle-ai/particle-1:free",
       "baidu/ernie-5.5-flash-preview:free",
       "anthropic/claude-haiku-5.5"
     ],

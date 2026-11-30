@@ -1,0 +1,13 @@
+﻿model,scenario,latency_s,json_valid,accuracy_vs_truth,judge_relevance,judge_accuracy,judge_completeness,judge_format,judge_avg,tokens_in,tokens_out,cost_usd,error
+nvidia/nemotron-3.5-super-vl:free,type,15.07,1,1.0,5,5,5,5,5.0,1447,1353,0.0,
+nvidia/nemotron-3.5-super-vl:free,year_month,15.54,1,1.0,5,2,5,5,4.25,1759,1940,0.0,
+nvidia/nemotron-3.5-super-vl:free,home_work,74.9,1,0.933,5,4,5,5,4.75,3017,9806,0.0,
+nvidia/nemotron-3.5-super-vl:free,only_home,73.86,1,0.917,5,4,5,5,4.75,3483,9589,0.0,
+nvidia/nemotron-3.5-super-vl:free,owner_dana,,,,,,,,,,,,OpenAIRateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_c
+nvidia/nemotron-3.5-super-vl:free,combo,,,,,,,,,,,,not run yet (rate limit)
+particle-ai/particle-1:free,type,,,,,,,,,,,,not run yet (rate limit)
+particle-ai/particle-1:free,year_month,,,,,,,,,,,,not run yet (rate limit)
+particle-ai/particle-1:free,home_work,,,,,,,,,,,,not run yet (rate limit)
+particle-ai/particle-1:free,only_home,,,,,,,,,,,,not run yet (rate limit)
+particle-ai/particle-1:free,owner_dana,,,,,,,,,,,,not run yet (rate limit)
+particle-ai/particle-1:free,combo,,,,,,,,,,,,not run yet (rate limit)
