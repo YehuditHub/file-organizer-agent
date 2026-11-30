@@ -303,8 +303,7 @@ file-organizer-agent/
 - [ ] **קובץ נעול:** לא מסומן כדילוג ב-`safety_gate`; ההעברה נכשלת ב-`execute`, נרשמת כ-failed ומדווחת.
 - [ ] **Release v1.0.0** (אחרי הבדיקות עם המפתח, כי גרסה שפורסמה בקטלוג לא משתנה): להוסיף תג `v1.0.0`, ליצור Release ב-GitHub ולהעלות `dist\agent.exe` ו-`file-organizer-agent.zip` (נוצר ב-`git archive --format=zip --prefix=file-organizer-agent/ -o file-organizer-agent.zip v1.0.0`). לבדוק שקישורי ההורדה ב-`manifest.json` עובדים.
 - [ ] **`safe-agents-manager check`** על הפרויקט (כולל `--install` ו-`--scope`). לא הורץ: ההתקנה שלו נחסמה בסשן. המניפסט כבר נבדק מול `schemas/manifest.schema.json`.
-- [x] **`manifest.json`:** `creator_name` = `YehuditHub`, `contact_information` = קישור לפרופיל GitHub (בלי מייל).
-- [ ] **`release_date`** ב-`manifest.json`: להוסיף ביום הפרסום.
+- [ ] **`manifest.json`:** להחליט על `creator_name` ו-`contact_information` (כרגע placeholders, לבחירת המחברת בהמשך), ולהוסיף `release_date` ביום הפרסום.
 - [ ] להריץ את ה-exe על מחשב בלי Python.
 
 ---

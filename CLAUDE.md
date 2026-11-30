@@ -24,7 +24,7 @@ Final project for an LLM-agents course. Full design: `PLAN.md` (also `PLAN.html`
 - No `langgraph.json`, no real `.env` in the repo. Keys only from env (`OPENROUTER_API_KEY`, `LANGSMITH_*`).
 
 ## Privacy
-- `manifest.json`: the author chose `creator_name` = GitHub handle `YehuditHub` and `contact_information` = the GitHub profile URL. Do not add an email, phone or other personal details.
+- `manifest.json` keeps placeholders for `creator_name` and `contact_information` until the author decides whether to publish and under what name. Do not fill in personal details.
 
 ## Working style
 - Build in the milestone order of PLAN section 9; each milestone ends with its proof-of-done passing.
