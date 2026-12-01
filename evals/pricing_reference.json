@@ -1,9 +1,9 @@
 {
   "_note": "Models for the evals. Free models only: cost is shown as actual ($0) plus theoretical (the paid twin, or reference_model). judge_model must not be one of the compared models. Check the ids on openrouter.ai/models before running.",
   "models": {
-    "free": ["nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free"],
+    "free": ["nvidia/nemotron-3.5-super-vl:free", "baidu/ernie-5.5-flash-preview:free"],
     "paid": []
   },
   "reference_model": "anthropic/claude-haiku-5.5",
-  "judge_model": "baidu/ernie-5.5-flash-preview:free"
+  "judge_model": "google/gemma-4-31b-it:free"
 }

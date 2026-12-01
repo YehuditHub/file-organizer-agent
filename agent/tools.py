@@ -107,12 +107,13 @@ def ask_llm(node: str, schema, messages: list, fake, describe, config: dict | No
                                  response_metadata={"model_name": "fake", "valid_json": True})
 
     from langchain_core.exceptions import OutputParserException
+    from openai import LengthFinishReasonError
     from pydantic import ValidationError
 
     llm = get_llm(model).with_structured_output(schema, include_raw=True)
     try:
         out = llm.invoke(messages)
-    except (ValidationError, OutputParserException) as exc:   # e.g. JSON cut off mid-answer
+    except (ValidationError, OutputParserException, LengthFinishReasonError) as exc:   # JSON cut off
         return None, AIMessage(f"(invalid answer: {type(exc).__name__})", name=node,
                                response_metadata={"model_name": model, "valid_json": False})
     raw, parsed = out["raw"], out["parsed"]
