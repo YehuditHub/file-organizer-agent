@@ -106,8 +106,15 @@ def ask_llm(node: str, schema, messages: list, fake, describe, config: dict | No
         return parsed, AIMessage(describe(parsed), name=node,
                                  response_metadata={"model_name": "fake", "valid_json": True})
 
+    from langchain_core.exceptions import OutputParserException
+    from pydantic import ValidationError
+
     llm = get_llm(model).with_structured_output(schema, include_raw=True)
-    out = llm.invoke(messages)
+    try:
+        out = llm.invoke(messages)
+    except (ValidationError, OutputParserException) as exc:   # e.g. JSON cut off mid-answer
+        return None, AIMessage(f"(invalid answer: {type(exc).__name__})", name=node,
+                               response_metadata={"model_name": model, "valid_json": False})
     raw, parsed = out["raw"], out["parsed"]
     content = describe(parsed) if parsed else f"(invalid answer: {out.get('parsing_error')})"
     return parsed, AIMessage(content, name=node, usage_metadata=raw.usage_metadata,

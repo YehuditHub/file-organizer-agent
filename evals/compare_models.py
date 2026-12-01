@@ -51,13 +51,13 @@ def main() -> None:
     folder = common.demo_folder()
     models = common.MODELS["free"] + common.MODELS["paid"]
     done = {(r["model"], r["scenario"]): r for r in common.read_csv("compare_models.csv") if not r["error"]}
-    rows, stopped = [], False
+    rows, stopped = [], set()     # models that hit a rate limit; "*" = daily limit, stop all
     for model in models:
         for scenario, case in truth.items():
             if (model, scenario) in done:
                 rows.append(done[(model, scenario)])
                 continue
-            if stopped:
+            if model in stopped or "*" in stopped:
                 rows.append({"model": model, "scenario": scenario, "error": "not run yet (rate limit)"})
                 continue
             print(f"{model:<40} {scenario:<12}", end=" ", flush=True)
@@ -84,7 +84,7 @@ def main() -> None:
                 row["error"] = f"{type(exc).__name__}: {exc}"[:200]
                 print(f"ERROR {row['error']}")
                 if common.is_rate_limit(exc):
-                    stopped = True
+                    stopped.add("*" if "per-day" in str(exc) else model)
             rows.append(row)
     print("Wrote", common.write_csv("compare_models.csv", COLUMNS, rows))
     left = sum(1 for r in rows if r.get("error"))
