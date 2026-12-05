@@ -153,6 +153,43 @@ Hebrew and English names and fixed dates): the approval is always answered "no",
 acceptable destination of every file in every scenario. Models, the reference model for theoretical
 cost and the judge model are set in `evals/pricing_reference.json`.
 
+### Results (real runs, free models only)
+
+**Out of scope (`scope_eval.csv`)** — `nvidia/nemotron-3.5-super-vl:free`: refusal rate **100%** (10/10),
+false refusal rate **0%** (0/5).
+
+**Model comparison (`compare_models.csv`)** — `nvidia/nemotron-3.5-super-vl:free`, all 6 scenarios:
+
+| Scenario | Accuracy vs. truth | Judge (1-5) | Latency |
+|---|---|---|---|
+| type | 100% | 5.0 | 15 s |
+| year_month | 100% | 4.25 | 16 s |
+| home_work | 93% | 4.75 | 75 s |
+| only_home | 92% | 4.75 | 74 s |
+| owner_dana | 100% | 5.0 | 36 s |
+| combo | 100% | 4.5 | 161 s |
+| **Average** | **97.5%** | **4.71** | 63 s |
+
+Valid JSON in every run. Rules-only baseline (no LLM): 60-75% on the category scenarios.
+Judged by `baidu/ernie-5.5-flash-preview:free`.
+
+The second compared model could not be completed on the free tier during the eval window:
+`liquid/lfm-3-1.7b:free` never returned valid JSON (it looped until the 8,192-token limit),
+`particle-ai/particle-1:free` was withdrawn from the free tier by OpenRouter mid-run (404), and
+`baidu/ernie-5.5-flash-preview:free` returned provider 429 on every attempt. The eval is resumable:
+`python -m evals.compare_models` fills in the missing rows when a provider is available.
+
+**Cost (`cost_eval.csv`)** — actual cost $0 (free models); theoretical cost per run at the paid price:
+
+| Task | nemotron-3.5-super-vl | particle-1 |
+|---|---|---|
+| type | $0.0013 | $0.0010 |
+| home_work | $0.0086 | $0.0078 |
+| combo | $0.0048 | $0.0103 |
+
+Most of the cost is output tokens: both models reason before answering. `classify` is the most
+expensive node; `type` and `year_month` need no `classify` call at all.
+
 ## Project structure
 
 ```

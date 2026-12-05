@@ -297,13 +297,13 @@ file-organizer-agent/
 
 - [ ] **אבן דרך 3: הרצה מול מודל אמיתי.** צריך ליצור מפתח OpenRouter ולהריץ ידנית את 6 התרחישים, שאלה מחוץ לתחום ובקשה עמומה (הבהרה). לבדוק במיוחד: האם המודל הנבחר מחזיר JSON תקין ב-structured output, והאם `keyword_rules` נוצרות לקטגוריות חדשות. המפתח מוזן בתחילת הסשן (נשמר בזיכרון בלבד), אין צורך במשתנה סביבה.
 - [ ] **אבן דרך 4: LangSmith.** החיבור מוכן דרך משתני `LANGSMITH_*`, אבל לא נבדק בלי מפתח.
-- [ ] **אבן דרך 5: הרצת ה-Evals.** סטטוס: `scope_eval` ו-`cost_eval` הושלמו; `compare_models` הושלם חלקית (4 מתוך 12, נעצר במגבלה היומית), להמשיך באותה פקודה. מתיקיית הפרויקט: `python -m evals.compare_models`, `python -m evals.cost_eval`, `python -m evals.scope_eval` (כל אחד מבקש את המפתח אם אינו מוגדר). לבדוק ש-`refusal_rate` ≥ 90%. המודלים, מודל הייחוס והשופט מוגדרים ב-`evals/pricing_reference.json`; לוודא שהמזהים עדיין קיימים ב-OpenRouter. קו בסיס בלי LLM (כללים בלבד): 60-75% דיוק בתרחישי הקטגוריות.
+- [x] **אבן דרך 5: הרצת ה-Evals.** `scope_eval` (100% סירוב, 0% סירוב שגוי), `cost_eval` (nemotron + particle-1) ו-`compare_models` ל-nemotron (6/6) הושלמו; התוצאות ב-README. פתוח: מודל שני ב-`compare_models` (particle-1 הוסר מהחינמי, ernie החזיר 429); הפקודה ממשיכה מאיפה שעצרה.
 - [x] **בחירת מודלים:** הוחלט לעבוד בלי תשלום. ברירת מחדל `nvidia/nemotron-3.5-super-vl:free`; `compare_models` משווה 2 מודלים חינמיים עם שופט חינמי שלישי; העלות של מודל בתשלום מוצגת כעלות תיאורטית (מודל ייחוס `anthropic/claude-haiku-5.5`). ה-eval ניתן להמשך אם נעצר במגבלה היומית.
 - [ ] **סטייה קטנה מסעיף 3:** שלוש גישות לדיסק לא עוברות דרך MCP: בדיקת שם תפוס ב-`safety_gate`, כתיבת ה-journal, ומחיקת תיקייה ריקה ב-`undo`. אפשר להוסיף כלי MCP רביעי אם רוצים עקביות מלאה.
 - [ ] **קובץ נעול:** לא מסומן כדילוג ב-`safety_gate`; ההעברה נכשלת ב-`execute`, נרשמת כ-failed ומדווחת.
 - [ ] **Release v1.0.0** (אחרי הבדיקות עם המפתח, כי גרסה שפורסמה בקטלוג לא משתנה): להוסיף תג `v1.0.0`, ליצור Release ב-GitHub ולהעלות `dist\agent.exe` ו-`file-organizer-agent.zip` (נוצר ב-`git archive --format=zip --prefix=file-organizer-agent/ -o file-organizer-agent.zip v1.0.0`). לבדוק שקישורי ההורדה ב-`manifest.json` עובדים.
 - [ ] **`safe-agents-manager check`** על הפרויקט (כולל `--install` ו-`--scope`). לא הורץ: ההתקנה שלו נחסמה בסשן. המניפסט כבר נבדק מול `schemas/manifest.schema.json`.
-- [ ] **`manifest.json`:** להחליט על `creator_name` ו-`contact_information` (כרגע placeholders, לבחירת המחברת בהמשך), ולהוסיף `release_date` ביום הפרסום.
+- [ ] **`manifest.json`:** להחליט על `creator_name` ו-`contact_information` (כרגע placeholders, לבחירת המחברת בהמשך). `release_date` = 2026-12-05.
 - [ ] להריץ את ה-exe על מחשב בלי Python.
 
 ---

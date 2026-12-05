@@ -4,6 +4,7 @@
   "description": "Organizes a local folder from a free-text request (Hebrew/English): by file type, by year/month, home vs. work, custom categories or people, and nested combinations. Shows an explained plan, moves files only after approval, supports undo. Never deletes files.",
   "creator_name": "[Creator Name]",
   "contact_information": "[Contact]",
+  "release_date": "2026-12-05",
   "repository_url": "https://github.com/YehuditHub/file-organizer-agent",
   "download_url": "https://github.com/YehuditHub/file-organizer-agent/releases/download/v1.0.0/agent.exe",
   "target_audience": "Home and office users with cluttered folders (Downloads, Desktop, Documents)",
